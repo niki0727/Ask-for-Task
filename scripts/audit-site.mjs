@@ -319,6 +319,41 @@ for (const file of htmlFiles) {
   if (!noindex && route !== "/404.html") indexableRoutes.add(route);
 }
 
+for (const [route, file] of studioRoutes) {
+  const html = fs.readFileSync(file, "utf8");
+  const label = path.relative(process.cwd(), file);
+  const noindex = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
+  const titles = [...html.matchAll(/<title>([\s\S]*?)<\/title>/gi)].map((match) => textContent(match[1]));
+  const descriptions = [...html.matchAll(/<meta\s+name="description"\s+content="([^"]*)"/gi)];
+  const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+  const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
+  const expectedCanonical = `${origin}${route}`;
+
+  if (titles.length !== 1) errors.push(`${label}: expected one title, found ${titles.length}`);
+  if (!noindex && (titles[0]?.length < 38 || titles[0]?.length > 60)) {
+    errors.push(`${label}: title length is ${titles[0]?.length || 0}, expected about 38-60 characters`);
+  }
+  if (descriptions.length !== 1) errors.push(`${label}: expected one meta description, found ${descriptions.length}`);
+  const descriptionLength = descriptions[0]?.[1].length || 0;
+  if (!noindex && (descriptionLength < 140 || descriptionLength > 160)) {
+    errors.push(`${label}: description length is ${descriptionLength}, expected 140-160 characters`);
+  }
+  if (headings.length !== 1) errors.push(`${label}: expected one H1, found ${headings.length}`);
+  if (canonical !== expectedCanonical) {
+    errors.push(`${label}: canonical is ${canonical || "missing"}; expected ${expectedCanonical}`);
+  }
+  if (!noindex) {
+    for (const field of ["og:title", "twitter:title", "og:description", "twitter:description"]) {
+      const value = html.match(new RegExp(`<meta (?:property|name)="${field}" content="([^"]*)"`, "i"))?.[1];
+      const expected = field.endsWith(":title") ? titles[0] : textContent(descriptions[0]?.[1] || "");
+      if (!value || textContent(value) !== expected) {
+        errors.push(`${label}: ${field} must match the current page title or description`);
+      }
+    }
+    indexableRoutes.add(route);
+  }
+}
+
 const sitemap = fs.readFileSync(path.join(publicDir, "sitemap.xml"), "utf8");
 const sitemapRoutes = new Set(
   [...sitemap.matchAll(/<loc>https:\/\/askfortask\.co\.uk([^<]*)<\/loc>/g)]

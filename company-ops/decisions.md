@@ -1,5 +1,12 @@
 # Decision log
 
+## 1 December 2026 — prepare the audit-remediation release without deploying it
+
+- **Decision:** Fix the confirmed 27 November website-audit findings on a clean branch containing canonical `origin/master`, while preserving the divergent shared workspace and keeping production unchanged until Nikita separately approves deployment.
+- **Effect:** The candidate adds a release-source guard; wakes Studio after a successful sign-in-email request; retries one safe read after a Render hibernation response but never repeats a write; adds Studio canonical/social/sitemap signals; keeps the supporting Studio privacy notice out of search results; removes unverified city-level provider-region claims; restores one page-level H1 in the Studio landing source; and updates the pinned Wrangler 4 toolchain to the audited fixed release. The Photography transfer note is not changed because the measured trace estimated zero FCP/LCP savings and the current mobile LCP is already strong.
+- **Boundary:** Prepared and tested locally only. No migration, provider-plan purchase, production request, form submission, email, push or deployment is authorised by this decision record.
+- **Source:** Nikita’s instruction to fix the audit findings, 1 December 2026; independent audit `output/audits/20261127-independent-baseline/audit-report.md` in the preserved shared workspace.
+
 ## 25 August 2026 — Deploy the consolidated visual system
 
 - **Decision:** Deploy the complete visual-system release candidate from commit `4c30a7a` to the production Ask for Task Worker.

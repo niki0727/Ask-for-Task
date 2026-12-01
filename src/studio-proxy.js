@@ -1,6 +1,21 @@
 import {featuredCreators} from '../studio/creators.mjs';
 
 const upstreamOrigin = 'https://studio.askfortask.co.uk';
+const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+const startupChallenge = response => response.headers.has('cf-mitigated') ||
+ response.headers.get('x-render-routing')?.startsWith('hibernate');
+
+export async function warmStudio(fetcher=fetch) {
+ try {
+  const response = await fetcher(upstreamOrigin + '/studio/api/directory', {
+   headers:{Accept:'application/json'}, signal:AbortSignal.timeout(70000)
+  });
+  await response.body?.cancel();
+ } catch {
+  // Warming is best effort. The user's sign-in email has already been accepted.
+ }
+}
+
 function unavailable(path, method) {
  const headers = {'Cache-Control':'no-store', 'Retry-After':'60'};
  if (method === 'GET' && path === '/studio/api/directory') {
@@ -12,7 +27,7 @@ function unavailable(path, method) {
 }
 
 // A fixed upstream and bounded bodies: this is not an arbitrary URL proxy.
-export async function proxyStudio(request, readBody, fetcher=fetch) {
+export async function proxyStudio(request, readBody, fetcher=fetch, pause=wait) {
  const url=new URL(request.url);
  const writing=!['GET','HEAD'].includes(request.method);
  if(writing && (request.headers.get('origin')!==url.origin || request.headers.get('sec-fetch-site')==='cross-site')) {
@@ -29,11 +44,18 @@ export async function proxyStudio(request, readBody, fetcher=fetch) {
  if(request.headers.has('content-type')) headers.set('Content-Type',request.headers.get('content-type'));
  try {
   const body=writing && request.body ? await readBody(request,100000) : undefined;
-  const response=await fetcher(upstreamOrigin+url.pathname+url.search, {method:request.method,headers,body,redirect:'manual',signal:AbortSignal.timeout(75000)});
+  const target=upstreamOrigin+url.pathname+url.search;
+  const init={method:request.method,headers,body,redirect:'manual',signal:AbortSignal.timeout(75000)};
+  let response=await fetcher(target,init);
+  if (!writing && startupChallenge(response)) {
+   await response.body?.cancel();
+   await pause(1250);
+   response=await fetcher(target,{...init,signal:AbortSignal.timeout(70000)});
+  }
   const json = response.headers.get('content-type')?.startsWith('application/json');
   const unexpectedResponse = url.pathname.startsWith('/studio/api/') && !json &&
     !(url.pathname.startsWith('/studio/api/avatar/') && response.ok && response.headers.get('content-type')?.startsWith('image/'));
-  if (response.headers.has('cf-mitigated') || response.headers.get('x-render-routing')?.startsWith('hibernate') ||
+  if (startupChallenge(response) ||
       (response.status >= 500 && !json) || unexpectedResponse) {
    await response.body?.cancel();
    return unavailable(url.pathname, request.method);

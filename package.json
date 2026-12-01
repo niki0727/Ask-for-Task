@@ -6,10 +6,13 @@
     "version-assets": "node scripts/version-assets.mjs",
     "audit": "node scripts/version-assets.mjs --check && node scripts/build-image-sitemap.mjs --check && node scripts/audit-photography-rights.mjs && node scripts/audit-site.mjs",
     "check": "npm test && npm run audit",
+    "release:guard": "node scripts/assert-release-source.mjs",
+    "release:ready": "npm run release:guard && npm run check && npm run deploy:dry-run",
     "deploy:dry-run": "REQUIRE_PHOTOGRAPHY_RIGHTS_CLEARANCE=1 node scripts/audit-photography-rights.mjs && wrangler deploy --dry-run",
+    "deploy:production": "npm run release:guard && wrangler deploy",
     "test": "node --test"
   },
   "devDependencies": {
-    "wrangler": "4.136.3"
+    "wrangler": "4.170.0"
   }
 }

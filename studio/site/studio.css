@@ -42,7 +42,7 @@
 body[data-confirming-email] main>section:not(.email-confirm),body[data-confirming-email] header nav{display:none}
 .email-confirm{display:grid;place-items:center;min-height:65vh;padding-block:clamp(28px,7vw,84px)}
 .email-confirm-card{width:min(100%,460px);background:#fff;border:1px solid var(--line);border-radius:8px;padding:clamp(20px,5vw,40px)}
-.email-confirm h1{margin:0;font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.12;letter-spacing:-.035em}
+.email-confirm h2{margin:0;font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.12;letter-spacing:-.035em}
 .email-confirm p{color:#515e56;margin:12px 0 20px}
 .email-confirm #new-email-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--studio-blue);font-size:.9rem;text-underline-offset:.2em}
 #confirm-status:empty,#phrase-status:empty,#access-status:empty{margin:0}

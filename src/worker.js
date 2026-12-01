@@ -1,5 +1,5 @@
 import {studioPage} from './studio-pages.js';
-import {proxyStudio} from './studio-proxy.js';
+import {proxyStudio, warmStudio} from './studio-proxy.js';
 import {hostedAuth} from '../studio/hosted-auth.mjs';
 import { Buffer } from "node:buffer";
 
@@ -279,7 +279,7 @@ function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-async function requestStudioAccess(request, env) {
+async function requestStudioAccess(request, env, context) {
   if (request.method !== "POST") {
     return json({ error: "Use the sign-in form to request a link." }, 405, { allow: "POST" });
   }
@@ -310,6 +310,7 @@ async function requestStudioAccess(request, env) {
 
     const auth = hostedAuth({ url: env.STUDIO_AUTH_URL, key: env.STUDIO_AUTH_PUBLISHABLE_KEY });
     await auth.send(email, clean(payload.name, 80));
+    context?.waitUntil(warmStudio());
     return json({ sent: true });
   } catch (error) {
     if (error instanceof HttpError) return json({ error: error.message }, error.status);
@@ -810,7 +811,7 @@ export async function runRetentionCleanup(db, reference = new Date()) {
   ]);
 }
 
-async function handleRequest(request, env) {
+async function handleRequest(request, env, context) {
     const url = new URL(request.url);
     let redirectToCanonical = false;
 
@@ -851,7 +852,7 @@ async function handleRequest(request, env) {
     if (url.pathname.startsWith("/studio/")) {
       if (redirectToCanonical) return Response.redirect(url.toString(),301);
       if (url.pathname === "/studio/api/access" && env.STUDIO_AUTH_PUBLISHABLE_KEY) {
-        return requestStudioAccess(request, env);
+        return requestStudioAccess(request, env, context);
       }
       return await studioPage(request, env.ASSETS) || proxyStudio(request, readBodyBytes);
     }
@@ -1337,8 +1338,8 @@ async function handleRequest(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
-    return withSecurityHeaders(await handleRequest(request, env),new URL(request.url).pathname.startsWith("/studio/"));
+  async fetch(request, env, context) {
+    return withSecurityHeaders(await handleRequest(request, env, context),new URL(request.url).pathname.startsWith("/studio/"));
   },
 
   async scheduled(controller, env) {

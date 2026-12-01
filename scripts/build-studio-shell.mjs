@@ -8,6 +8,12 @@ const source = new URL('../studio/site/', import.meta.url);
 await mkdir(new URL('privacy/', output), {recursive:true});
 await mkdir(new URL('creators/', output), {recursive:true});
 let home = await readFile(new URL('index.html', source), 'utf8');
+const socialImage = await readFile(new URL('../public/assets/a4t-studio-social.png', import.meta.url));
+const socialVersion = createHash('sha256').update(socialImage).digest('hex').slice(0, 12);
+home = home.replaceAll(
+  'https://askfortask.co.uk/assets/a4t-studio-social.png',
+  `https://askfortask.co.uk/assets/a4t-studio-social.png?v=${socialVersion}`
+);
 for (const name of ['studio.css', 'studio.js', 'operator.js', 'sketch.js']) {
   const contents = await readFile(new URL(name, source));
   const version = createHash('sha256').update(contents).digest('hex').slice(0, 12);

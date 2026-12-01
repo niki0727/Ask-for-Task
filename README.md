@@ -167,8 +167,7 @@ The public Privacy, Cookies and Analytics, Trust and Standards, Terms, and FAQ w
 Before a production release, run:
 
 ```bash
-npm run check
-npx wrangler deploy --dry-run
+npm run release:ready
 ```
 
-Applying D1 migrations and deploying are separate production actions and should only be run when the release is authorised.
+This command refuses a dirty checkout or a source branch that does not contain the current `origin/master`, then runs the full checks and deployment dry run. After explicit production approval, use `npm run deploy:production` from that same clean commit. Applying D1 migrations and deploying are separate production actions and should only be run when the release is authorised.
