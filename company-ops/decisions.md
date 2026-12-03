@@ -12,6 +12,7 @@
 - **Decision:** Nikita explicitly authorised deployment of the prepared audit-remediation commit by instructing “depoly”. Push the verified candidate to canonical `master`, deploy the configured production Worker, and perform live read-only verification. No database migration is required or authorised.
 - **Release gate:** A fresh install exposed a newly published high-severity `ws` advisory through Wrangler/Miniflare. Wrangler 4.170.0 remained current, so the candidate pins the audited fixed `ws` 8.23.1 transitive version through npm overrides. Dependency audit, 64 tests, site/rights/image audits and Worker dry run pass after the pin.
 - **Boundary:** Production website/Worker release only. No form submission, sign-in email, provider-plan purchase, DNS change, secret change, database write or external communication is included.
+- **Result:** Canonical master `2eccfb1` was deployed as Worker version `0cbdfb37-7f19-413c-ad69-4626376b4dcc`. Live mobile Studio passes all 55 Lighthouse checks with 100 accessibility, best practices, SEO and agentic-browser scores. Public text parity is 39/39; eight deliberately internal `/_studio-shell/*` targets return 404 by design.
 
 ## 25 August 2026 — Deploy the consolidated visual system
 
