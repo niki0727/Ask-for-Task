@@ -7,6 +7,12 @@
 - **Boundary:** Prepared and tested locally only. No migration, provider-plan purchase, production request, form submission, email, push or deployment is authorised by this decision record.
 - **Source:** Nikita’s instruction to fix the audit findings, 1 December 2026; independent audit `output/audits/20261127-independent-baseline/audit-report.md` in the preserved shared workspace.
 
+## 3 December 2026 — deploy the audited remediation candidate
+
+- **Decision:** Nikita explicitly authorised deployment of the prepared audit-remediation commit by instructing “depoly”. Push the verified candidate to canonical `master`, deploy the configured production Worker, and perform live read-only verification. No database migration is required or authorised.
+- **Release gate:** A fresh install exposed a newly published high-severity `ws` advisory through Wrangler/Miniflare. Wrangler 4.170.0 remained current, so the candidate pins the audited fixed `ws` 8.23.1 transitive version through npm overrides. Dependency audit, 64 tests, site/rights/image audits and Worker dry run pass after the pin.
+- **Boundary:** Production website/Worker release only. No form submission, sign-in email, provider-plan purchase, DNS change, secret change, database write or external communication is included.
+
 ## 25 August 2026 — Deploy the consolidated visual system
 
 - **Decision:** Deploy the complete visual-system release candidate from commit `4c30a7a` to the production Ask for Task Worker.
