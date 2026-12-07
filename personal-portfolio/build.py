@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import json
 import shutil
+import tempfile
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
@@ -125,7 +126,7 @@ def page(path, title, description, body, image=None, kind="WebPage", image_urls=
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/instrument-serif.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/site.css"><script type="application/ld+json">{json.dumps(schema, ensure_ascii=False).replace("<", "&lt;")}</script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header frame">
-<a href="/" class="signature" aria-label="Nikita Piazenko, home">n<span>p</span>.</a><nav aria-label="Main navigation">{nav}</nav></header>
+<a href="/" class="signature" aria-label="np. — Nikita Piazenko, home">n<span>p</span>.</a><nav aria-label="Main navigation">{nav}</nav></header>
 <main id="main" class="frame">{body}</main>
 <footer class="frame footer"><a class="footer-name" href="/">Nikita Piazenko</a>
 <div class="footer-links"><a href="/out/instagram">Instagram {arrow()}</a><a href="/contact/">Contact {arrow()}</a></div>
@@ -262,7 +263,7 @@ def sitemap():
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /out/\nSitemap: {SITE}/sitemap.xml\n")
 
 
-def build():
+def render():
     (DIST / "photos").mkdir(parents=True, exist_ok=True)
     shutil.copytree(ROOT / "static", DIST, dirs_exist_ok=True)
     load_photographs()
@@ -276,7 +277,30 @@ def build():
     build_archive(DIST, page)
     not_found()
     sitemap()
-    print(f"Built {len(PAGES)} public pages in {DIST}")
+    print(f"Built {len(PAGES)} public pages")
+
+
+def build():
+    # Build into a fresh directory so removed projects and photographs cannot leak into a later release.
+    global DIST
+    target = ROOT / "dist"
+    with tempfile.TemporaryDirectory(dir=ROOT) as temp:
+        DIST = Path(temp) / "new"
+        PAGES.clear()
+        PHOTOS.clear()
+        try:
+            render()
+            previous = Path(temp) / "previous"
+            if target.exists():
+                target.rename(previous)
+            try:
+                DIST.rename(target)
+            except OSError:
+                if previous.exists():
+                    previous.rename(target)
+                raise
+        finally:
+            DIST = target
 
 
 if __name__ == "__main__":
