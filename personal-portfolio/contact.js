@@ -3,6 +3,7 @@
   if (!form || !window.crypto?.randomUUID || !window.fetch) return;
   const status = form.querySelector('[role=status]');
   const button = form.querySelector('button[type=submit]');
+  const uncertain = 'Delivery could not be confirmed. Try again or use the email link below.';
   let previousBody;
   let key;
   form.addEventListener('submit', async event => {
@@ -22,13 +23,13 @@
         body
       });
       const result = await response.json();
-      status.textContent = result.message;
+      status.textContent = result.message || uncertain;
       if (response.ok && result.ok) {
         form.reset();
         previousBody = undefined;
       }
     } catch {
-      status.textContent = 'Delivery could not be confirmed. Try again or use the email link below.';
+      status.textContent = uncertain;
     } finally {
       button.disabled = false;
     }
