@@ -1,3 +1,4 @@
+import { personalPortfolio } from "../../src/personal-portfolio.js";
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -17,7 +18,7 @@ export function imageSitemap(root) {
   let imageCount = 0;
 
   for (const route of routes) {
-    if (!pageSitemap.includes(`<loc>${origin}${route}</loc>`)) throw new Error(`Indexable page missing from sitemap.xml: ${route}`);
+    if (!personalPortfolio[route] && !pageSitemap.includes(`<loc>${origin}${route}</loc>`)) throw new Error(`Indexable page missing from sitemap.xml: ${route}`);
     const html = fs.readFileSync(path.join(publicDir, route, 'index.html'), 'utf8');
     if (/name="robots" content="[^"]*noindex/i.test(html)) throw new Error(`Noindex page in image sitemap: ${route}`);
     const images = new Set();
@@ -39,6 +40,7 @@ export function imageSitemap(root) {
     }
 
     if (!images.size || images.size > 1000) throw new Error(`Unexpected image count on ${route}: ${images.size}`);
+    if (personalPortfolio[route]) continue;
     imageCount += images.size;
     sections.push(`  <url>\n    <loc>${origin}${route}</loc>\n${[...images].map(image => `    <image:image><image:loc>${escapeXml(origin + image)}</image:loc></image:image>`).join('\n')}\n  </url>`);
   }
@@ -49,7 +51,7 @@ export function imageSitemap(root) {
     .filter(file => !publishedPortfolioImages.has(file));
   if (unlisted.length) throw new Error(`Unlisted public portfolio images: ${unlisted.join(', ')}`);
 
-  return { xml: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sections.join('\n')}\n</urlset>\n`, routes: routes.length, images: imageCount };
+  return { xml: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sections.join('\n')}\n</urlset>\n`, routes: sections.length, images: imageCount };
 }
 
 export function buildImageSitemap(root, { check = false } = {}) {

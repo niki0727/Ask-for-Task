@@ -1,3 +1,4 @@
+import { personalPortfolio } from "./personal-portfolio.js";
 import {studioPage} from './studio-pages.js';
 import {proxyStudio, warmStudio} from './studio-proxy.js';
 import {hostedAuth} from '../studio/hosted-auth.mjs';
@@ -24,7 +25,7 @@ export const PARTNER_DESTINATIONS = Object.freeze({
   "nikita-linkedin": "https://www.linkedin.com/in/nikita-piazenko-530566113/",
   "nk-sports": "https://www.linkedin.com/in/nikita-kuzminov-199735252/",
   "photography-instagram": "https://www.instagram.com/piazenko_nikita/",
-  "photography-portfolio": "https://askfortask.co.uk/portfolio/",
+  "photography-portfolio": "https://nikitapiazenko.com/work/",
   "pinglo": "https://pingloapp.com/",
   "pinglo-web": "https://pingloapp.com/app",
   "pinglo-app-store": "https://apps.apple.com/gb/app/pinglo-lost-found/id6768083250"
@@ -33,8 +34,7 @@ export const PARTNER_DESTINATIONS = Object.freeze({
 export const CONSOLIDATED_PAGES = Object.freeze({
   "/design/": "/brand-development/#visual-development",
   "/history/": "/about/#company-timeline",
-  "/responsible-growth/": "/services/#business-development",
-  "/portfolio/personal/": "/portfolio/people/#curonian-portraits"
+  "/responsible-growth/": "/services/#business-development"
 });
 
 export const PARTNER_SOURCE_PAGES = new Set([
@@ -830,7 +830,7 @@ async function handleRequest(request, env, context) {
 
     // Resolve retired page aliases before slash/host redirects to avoid extra hops.
     const retiredPath = url.pathname.replace(/(?:\/index\.html|\.html|\/)?$/, "/");
-    const destination = CONSOLIDATED_PAGES[retiredPath];
+    const destination = personalPortfolio[retiredPath] || CONSOLIDATED_PAGES[retiredPath];
     if (destination && (request.method === "GET" || request.method === "HEAD")) {
       const target = new URL(destination, url);
       target.search = url.search;

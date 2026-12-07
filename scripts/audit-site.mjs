@@ -1,3 +1,4 @@
+import { personalPortfolio } from "../src/personal-portfolio.js";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -150,7 +151,7 @@ for (const file of htmlFiles) {
   if (!noindex && route !== "/404.html" && (titles[0]?.length < 38 || titles[0]?.length > 60)) {
     errors.push(`${label}: title length is ${titles[0]?.length || 0}, expected about 38-60 characters`);
   }
-  if (!noindex && route !== "/404.html") recordValue(titlesByValue, titles[0], label);
+  if (!noindex && !personalPortfolio[route] && route !== "/404.html") recordValue(titlesByValue, titles[0], label);
 
   const descriptions = [...html.matchAll(/<meta\s+name="description"\s+content="([^"]*)"/gi)];
   if (descriptions.length !== 1) errors.push(`${label}: expected one meta description, found ${descriptions.length}`);
@@ -158,7 +159,7 @@ for (const file of htmlFiles) {
   if (!noindex && route !== "/404.html" && (descriptionLength < 140 || descriptionLength > 160)) {
     errors.push(`${label}: description length is ${descriptionLength}, expected 140-160 characters`);
   }
-  if (!noindex && route !== "/404.html") {
+  if (!noindex && !personalPortfolio[route] && route !== "/404.html") {
     recordValue(descriptionsByValue, descriptions[0]?.[1], label);
   }
 
@@ -316,7 +317,7 @@ for (const file of htmlFiles) {
     }
   }
 
-  if (!noindex && route !== "/404.html") indexableRoutes.add(route);
+  if (!noindex && !personalPortfolio[route] && route !== "/404.html") indexableRoutes.add(route);
 }
 
 for (const [route, file] of studioRoutes) {
@@ -350,7 +351,7 @@ for (const [route, file] of studioRoutes) {
         errors.push(`${label}: ${field} must match the current page title or description`);
       }
     }
-    indexableRoutes.add(route);
+    if (!personalPortfolio[route]) indexableRoutes.add(route);
   }
 }
 
