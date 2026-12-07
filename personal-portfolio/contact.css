@@ -1,0 +1,18 @@
+.enquiry-form{display:grid;gap:1.55rem;max-width:49rem;margin-block:1.5rem 1rem}
+.enquiry-form label{display:block;font:inherit;color:inherit}
+.enquiry-form small{font-size:.84em;color:#595952}
+.enquiry-form :is(input:not([type=checkbox]),textarea,select){display:block;box-sizing:border-box;width:100%;margin-top:.45rem;background:transparent;border:1px solid #87867f;border-radius:0;color:inherit;font:inherit;font-size:max(1rem,16px);min-height:3rem;padding:.7rem}
+.enquiry-form textarea{resize:vertical}
+.enquiry-form :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.enquiry-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.enquiry-form summary{cursor:pointer;text-decoration:underline;text-underline-offset:.25em;padding-block:.5rem}
+.enquiry-form details[open]>:is(label,div){margin-top:1rem}
+.enquiry-form .enquiry-trap{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.enquiry-form .enquiry-consent{display:flex;align-items:flex-start;gap:.65rem;line-height:1.5;font-size:.95rem}
+.enquiry-consent input{accent-color:#222;width:1.1rem;height:1.1rem;margin:.18em 0;flex-shrink:0}
+.enquiry-form button{justify-self:start;padding:.85rem 1.65rem;min-height:3rem;background:#20201d;color:white;border:1px solid #20201d;border-radius:0;font:inherit;cursor:pointer}
+.enquiry-form button:disabled{opacity:.7;cursor:wait}
+.enquiry-status:empty{margin:0;height:0}
+.enquiry-status{margin:0;font-weight:600}
+.enquiry-email{overflow-wrap:anywhere}
+@media(max-width:600px){.enquiry-pair{grid-template-columns:minmax(0,1fr);gap:1.35rem}}
