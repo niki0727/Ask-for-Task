@@ -1,3 +1,4 @@
+import projects from './projects.json' with { type: 'json' };
 const maxBytes = 48_000;
 const success = 'Thank you. Your enquiry has been sent to Nikita’s studio.';
 const unavailable = 'Delivery could not be confirmed. Please try again or email Nikita directly.';
@@ -59,6 +60,8 @@ export async function handleContact(request, env) {
   const description = fields.get('message')?.trim() || '';
   if (!description || description.length > 3400) return reply(request, 400, 'Please describe the project in up to 3,400 characters.');
   const extra = [];
+  const reference = projects.find(project => project.slug === fields.get('reference'));
+  if (reference) extra.push(`Portfolio reference: ${reference.title} — https://nikitapiazenko.com/work/${reference.slug}/`);
   for (const [field, label, limit] of optional) {
     const value = fields.get(field)?.trim();
     if (value?.length > limit) return reply(request, 400, `Please shorten the ${label.toLowerCase()} field.`);

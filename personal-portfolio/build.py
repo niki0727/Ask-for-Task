@@ -115,7 +115,7 @@ def page(path, title, description, body, image=None, kind="WebPage", image_urls=
         {"@type": "Person", "@id": SITE + "/about/#nikita", "name": "Nikita Piazenko",
          "url": SITE + "/about/", "sameAs": ["https://www.instagram.com/piazenko_nikita/", ADOBE + "/"]}]}
     nav = "".join(navlink(link, label, path) for link, label in
-                  [("/work/", "Work"), ("/about/", "About"), ("/services/", "Services"), (CONTACT, "Contact")])
+                  [("/work/", "Work"), ("/about/", "About"), ("/services/", "Commissions"), (CONTACT, "Contact")])
     output = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(description)}"><link rel="canonical" href="{SITE}{path}">
@@ -154,8 +154,9 @@ def link_row(href, title, label):
     return f'<a class="index-row" href="{href}"><span>{title}</span><small>{label}</small>{arrow()}</a>'
 
 
-def contact_link(label="Enquire about a project"):
-    return f'<a class="text-link" href="/contact/">{label} {arrow()}</a>'
+def contact_link(label="Enquire about a project", reference=None):
+    href = f"/contact/?reference={reference}" if reference else CONTACT
+    return f'<a class="text-link" href="{href}">{label} {arrow()}</a>'
 
 
 def work_index():
@@ -167,16 +168,25 @@ def work_index():
 
 
 def home():
-    primary, secondary = PROJECTS[:2]
-    duet = project_link(primary, "(max-width: 680px) 91vw, 65vw", True) + project_link(secondary, "(max-width: 680px) 62vw, 29vw")
-    additional = "".join(project_link(p, "(max-width: 680px) 90vw, 43vw") for p in PROJECTS[2:4])
+    editorial = next(p for p in PROJECTS if p["slug"] == "liv-kirby")
+    selected = [p for p in PROJECTS if p["slug"] in ("ice-hockey", "soho-in-motion", "district-29", "london-grand-coffee")]
+    cards = "".join(project_link(p, "(max-width: 680px) 92vw, 45vw") for p in selected)
+    portrait, cover = "work-1074", "elysium-cover"
+    feature = (f'<article class="cover-story"><a class="cover-portrait" href="{project_url(editorial)}" aria-label="View the Liv Kirby editorial">'
+               + photo(portrait, "(max-width: 680px) 92vw, 49vw", True) + '</a>'
+               '<div class="cover-copy"><div><p class="issue">Elysium Lifestyle · June 2026</p>'
+               '<h2>Liv Kirby</h2><p class="cover-sub">The garden portraits behind the cover.</p></div>'
+               f'<a class="cover-print" href="{project_url(editorial)}" aria-label="Explore the Elysium Lifestyle cover shoot">'
+               + photo(cover, "(max-width: 680px) 23vw, 13vw") + '</a>'
+               f'<a class="text-link" href="{project_url(editorial)}">View the editorial {arrow()}</a></div></article>')
     page("/", "Nikita Piazenko — Photographer, Filmmaker & Creative", "Photography, film and visual storytelling by Nikita Piazenko. Explore editorial portraits, music, sport and hospitality, or get in touch about a commission.",
          '<div class="masthead"><h1>Nikita Piazenko</h1><div class="byline"><p>Photographer · Filmmaker · Creative</p>'
-         '<a class="text-link" href="/contact/">Enquire about a project '+arrow()+'</a></div></div>'
-         f'<div class="diptych" aria-label="Featured projects">{duet}</div>'
-         '<section class="selected" id="selected-work"><div class="section-title"><h2>Selected work</h2><a class="quiet-link" href="/work/">All projects '+arrow()+'</a></div>'
-         f'<div class="projects-grid">{additional}</div></section>', kind="WebPage",
-         image_urls=[PHOTOS[p["images"][0]]["full"] for p in PROJECTS[:4]])
+         '<a class="text-link" href="/contact/">Enquire about a project '+arrow()+'</a></div></div>' + feature
+         + '<section class="selected" id="selected-work"><div class="section-title"><h2>Selected work</h2><a class="quiet-link" href="/work/">All projects '+arrow()+'</a></div>'
+         + f'<div class="projects-grid">{cards}</div></section>'
+         + f'<section class="film"><h2>Moving image</h2>{link_row(ADOBE+"/v","Covent Garden","Watch the short film")}</section>',
+         image=PHOTOS[portrait]["full"], image_urls=[PHOTOS[k]["full"] for k in [portrait, cover] + [p["images"][0] for p in selected]])
+
 
 
 def projects():
@@ -194,7 +204,7 @@ def projects():
         body = (f'<div class="project-head"><a class="crumb" href="/work/">← Selected work</a><h1>{project["title"]}</h1>'
                 f'<div class="project-intro"><p>{project["description"]}</p><div class="credit">{category}<br>Photography by Nikita Piazenko</div></div></div>'
                 f'<div class="gallery">{"".join(gallery)}</div>'
-                f'<div class="end-project">{contact_link("Commission a shoot")}{link_row(project_url(next_project),next_project["title"],"Next project")}</div>'
+                f'<div class="end-project">{contact_link("Enquire about a similar shoot", project["slug"])}{link_row(project_url(next_project),next_project["title"],"Next project")}</div>'
                 '<dialog class="viewer" aria-label="Photograph viewer"><div class="viewer-bar"><span aria-live="polite" data-count></span>'
                 '<button type="button" data-close>Close <span aria-hidden="true">×</span></button></div><img data-frame alt="">'
                 '<div class="viewer-controls"><button type="button" data-prev>← Previous</button><button type="button" data-next>Next →</button></div></dialog>'
@@ -221,7 +231,15 @@ def services():
         ("Events & music", "Event coverage from the first arrivals to the last track, including performances and the people around them.", "district-29"),
         ("Hospitality & commercial", "Food, interiors, products and people at work, photographed for menus, campaigns and websites.", "london-grand-coffee"),
         ("Film & aerial", "Moving image, aerial photography and video. Flight planning starts with access, airspace and weather at your location.", "london-from-above")]
-    table = "".join(f'<div class="service"><h2>{title}</h2><div><p>{text}</p><a class="quiet-link" href="/work/{slug}/">View work {arrow()}</a></div></div>' for title,text,slug in rows)
+    by_slug = {p["slug"]: p for p in PROJECTS}
+    table = ""
+    for title, text, slug in rows:
+        project = by_slug[slug]
+        table += (f'<article class="commission"><a href="{project_url(project)}" aria-label="View {escape(project["title"])}">'
+                  + photo(project["images"][0], "(max-width: 680px) 88vw, 32vw") + '</a>'
+                  f'<div><h2>{title}</h2><p>{text}</p><div class="commission-links">'
+                  f'<a href="{project_url(project)}">{escape(project["title"])} {arrow()}</a>'
+                  + contact_link("Discuss a commission", slug) + '</div></div></article>')
     page("/services/", "Photography & film commissions — Nikita Piazenko", "Commission Nikita for portrait, event, hospitality, brand and aerial photography or moving image in London and on location.",
          '<div class="page-head"><h1>Commissions</h1></div><p class="standfirst">Tell me what you’re making, where it will be seen and when you need it.</p>'
          + table + '<div class="service-end"><p>I’ll come back with availability and a quote covering the shoot, edit, delivery and agreed use.</p>'+contact_link()+'</div>')
@@ -229,6 +247,8 @@ def services():
 
 def contact():
     fragment = (ROOT / "contact-form.html").read_text()
+    options = "".join(f'<option value="{p["slug"]}">{escape(p["title"])}</option>' for p in PROJECTS)
+    fragment = fragment.replace("<!-- project options -->", options)
     page(CONTACT, "Contact Nikita Piazenko — Photography & film enquiries", "Get in touch with Nikita Piazenko about photography, moving image or a creative commission in London and on location.",
          '<div class="page-head"><h1>Get in touch</h1></div><p class="standfirst">Have a shoot in mind? Tell me a little about it.</p>'+fragment, kind="ContactPage")
     for filename in ["contact.css", "contact.js"]:

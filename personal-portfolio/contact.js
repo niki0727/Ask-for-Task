@@ -1,6 +1,13 @@
 (() => {
   const form = document.getElementById('enquiry-form');
-  if (!form || !window.crypto?.randomUUID || !window.fetch) return;
+  if (!form) return;
+  const reference = form.elements.reference;
+  const requested = new URLSearchParams(location.search).get('reference');
+  if (requested && [...reference.options].some(option => option.value === requested)) {
+    reference.value = requested;
+    reference.closest('label').hidden = false;
+  }
+  if (!window.crypto?.randomUUID || !window.fetch) return;
   const status = form.querySelector('[role=status]');
   const button = form.querySelector('button[type=submit]');
   const uncertain = 'Delivery could not be confirmed. Try again or use the email link below.';

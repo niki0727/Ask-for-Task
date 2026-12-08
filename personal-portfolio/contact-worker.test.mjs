@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { handleContact } from './contact-worker.mjs';
 
 const origin = 'https://nikitapiazenko.com';
-const fields = {name:'Test',email:'qa@example.com',message:'Portrait commission',company:'Test project',budget:'GBP 600',location:'London',type:'Portrait or editorial',consent:'yes'};
+const fields = {name:'Test',email:'qa@example.com',message:'Portrait commission',reference:'liv-kirby',company:'Test project',budget:'GBP 600',location:'London',type:'Portrait or editorial',consent:'yes'};
 const request = (values = fields, headers = {}) => new Request(origin + '/api/enquiry', {
   method:'POST', headers:{accept:'application/json','content-type':'application/x-www-form-urlencoded',origin,...headers},body:new URLSearchParams(values)
 });
@@ -15,6 +15,7 @@ test('maps custom fields, consent and retry key into the existing delivery backe
     assert.equal(init.headers['Idempotency-Key'],key);
     const data = JSON.parse(init.body);
     assert.equal(data.consent,true);
+    assert.match(data.message,/Portfolio reference: Liv Kirby — https:\/\/nikitapiazenko\.com\/work\/liv-kirby\//);
     assert.equal(data.email,fields.email);
     assert.match(data.message,/Approximate budget: GBP 600/);
     assert.match(data.topic,/Nikita Piazenko portfolio/);

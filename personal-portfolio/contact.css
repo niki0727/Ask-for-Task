@@ -16,3 +16,4 @@
 .enquiry-status{margin:0;font-weight:600}
 .enquiry-email{overflow-wrap:anywhere}
 @media(max-width:600px){.enquiry-pair{grid-template-columns:minmax(0,1fr);gap:1.35rem}}
+.enquiry-form [hidden]{display:none}
