@@ -59,7 +59,7 @@ def thumbnail(photo, cover=False):
             f'alt="{escape(attrs["alt"])}" loading="lazy" decoding="async">')
 
 
-def build_archive(dist, page):
+def build_archive(dist, page, replacements, edition):
     copyfile(HERE / "archive.css", dist / "archive.css")
     style = '<link rel="stylesheet" href="/archive.css">'
     rights = json.loads((HERE.parent / "company-ops/photography-rights-register.json").read_text())
@@ -82,9 +82,19 @@ def build_archive(dist, page):
             frames = []
             for photo in story["photos"]:
                 href, attrs = photo
-                image_urls.append(A4T + href)
+                # Keep the original filename as the fragment even when a new export is available.
                 key = Path(href).stem
-                frames.append(f'<a href="{A4T}{escape(href)}" data-frame="{escape(key)}">{thumbnail(photo)}</a>')
+                replacement = replacements.get(Path(href).name)
+                if replacement:
+                    asset = edition(replacement, story["title"])
+                    target = asset["full"]
+                    thumb = (f'<img src="{asset["src"]}" srcset="{asset["sizes"]}" sizes="(max-width: 640px) 44vw, 28vw" '
+                             f'width="{asset["width"]}" height="{asset["height"]}" alt="{escape(asset["alt"])}" loading="lazy" decoding="async">')
+                else:
+                    target = A4T + href
+                    thumb = thumbnail(photo)
+                image_urls.append(target)
+                frames.append(f'<a href="{escape(target)}" data-frame="{escape(key)}">{thumb}</a>')
             notes = "".join(f"<p>{escape(note)}</p>" for note in story["notes"])
             cover = story["photos"][0][1]
             preview = f'<img src="{A4T}{escape(cover["src"])}" alt="" width="90" height="70" loading="lazy">'

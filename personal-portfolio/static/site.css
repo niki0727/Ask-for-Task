@@ -116,7 +116,7 @@ a:hover .arrow { transform: translate(2px,-2px); }
 .viewer-bar, .viewer-controls { display: flex; align-items: center; justify-content: space-between; }
 .viewer button { padding: 10px 6px; min-height: 44px; font-size: clamp(14px,1.15vw,18px); }
 .viewer button:disabled { opacity: .43; cursor: default; }
-.viewer img { width: 100%; height: 100%; object-fit: contain; touch-action: pan-y pinch-zoom; }
+.viewer img { width: 100%; height: 100%; object-fit: scale-down; touch-action: pan-y pinch-zoom; }
 body:has(.viewer[open]) { overflow: hidden; }
 .about-grid { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1fr); gap: 8vw; align-items: center; border-top: 1px solid var(--ink); padding-top: 5vw; }
 .about-grid picture img { max-height: 78svh; width: auto; margin: auto; }

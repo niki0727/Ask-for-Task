@@ -68,6 +68,16 @@ def copy_image(source):
     return "/photos/" + target.name
 
 
+def edition(key, story):
+    item = EDITIONS[key]
+    if item["story"] != story:
+        raise ValueError(f"{key} does not belong to this story")
+    paths = [f"/editions/{key}-{width}.webp" for width in item["sizes"]]
+    sizes = ", ".join(f"{path} {width}w" for path, width in zip(paths, item["sizes"]))
+    return dict(src=paths[0], full=paths[-1], sizes=sizes, width=item["width"],
+                height=item["height"], alt=item["alt"])
+
+
 def load_photographs():
     registry = json.loads((ROOT.parent / "company-ops/photography-rights-register.json").read_text())
     cleared = {(s["route"], s["story"]) for s in registry["stories"] if s["status"] == "cleared"}
@@ -79,13 +89,13 @@ def load_photographs():
                 raise ValueError(f'Check publication rights for {project["title"]}')
             for key in project["images"]:
                 if key in EDITIONS:
-                    item = EDITIONS[key]
-                    if item["story"] != project["story"]:
-                        raise ValueError(f"{key} does not belong to this story")
-                    paths = [f"/editions/{key}-{width}.webp" for width in item["sizes"]]
-                    sizes = ", ".join(f"{path} {width}w" for path, width in zip(paths, item["sizes"]))
-                    PHOTOS[key] = dict(src=paths[0], full=paths[-1], sizes=sizes, width=item["width"],
-                                       height=item["height"], alt=item["alt"])
+                    PHOTOS[key] = edition(key, project["story"])
+                    if key in parser.images:
+                        # Keep the original public file URLs working for previous shares.
+                        legacy = parser.images[key]
+                        copy_image(legacy["file"])
+                        for variant in legacy["srcset"].split(","):
+                            copy_image(variant.strip().split()[0])
                     continue
                 item = parser.images[key]
                 if item["story"] != project["story"]:
@@ -102,8 +112,9 @@ def load_photographs():
 def photo(key, sizes, priority=False):
     p = PHOTOS[key]
     load = 'loading="eager" fetchpriority="high"' if priority else 'loading="lazy"'
+    decode = "auto" if priority else "async"
     return (f'<img src="{p["src"]}" srcset="{p["sizes"]}" sizes="{sizes}" width="{p["width"]}" '
-            f'height="{p["height"]}" alt="{escape(p["alt"])}" {load} decoding="async">')
+            f'height="{p["height"]}" alt="{escape(p["alt"])}" {load} decoding="{decode}">')
 
 
 def arrow():
@@ -434,7 +445,8 @@ def render():
     films()
     services()
     contact()
-    build_archive(DIST, page)
+    replacements = {item["archiveFile"]: key for key, item in EDITIONS.items() if "archiveFile" in item}
+    build_archive(DIST, page, replacements, edition)
     not_found()
     sitemap()
     print(f"Built {len(PAGES)} public pages")

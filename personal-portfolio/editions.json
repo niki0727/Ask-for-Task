@@ -142,5 +142,109 @@
       2400
     ],
     "alt": "Passengers and a lifebuoy in silhouette against the light on the water."
+  },
+  "drone-012": {
+    "story": "Rivers & gardens",
+    "original": "DJI_20260801113630_0044_D.DNG",
+    "width": 2400,
+    "height": 1800,
+    "sizes": [
+      800,
+      1440,
+      2400
+    ],
+    "alt": "Aerial view along a river with moored boats and a bridge",
+    "archiveFile": "aerial-view-along-a-river-with-moored-boats-and-a-bridge.webp"
+  },
+  "drone-014": {
+    "story": "Rivers & gardens",
+    "original": "DJI_20260801155127_0004_D.DNG",
+    "width": 2400,
+    "height": 1800,
+    "sizes": [
+      800,
+      1440,
+      2400
+    ],
+    "alt": "Aerial view of a palace and formal gardens beside a river",
+    "archiveFile": "aerial-view-of-a-palace-and-formal-gardens-beside-a-river.webp"
+  },
+  "drone-016": {
+    "story": "Places to gather",
+    "original": "DJI_20260801210632_0009_D.DNG",
+    "width": 2400,
+    "height": 1800,
+    "sizes": [
+      800,
+      1440,
+      2400
+    ],
+    "alt": "Overhead view of guests on a blue-lit rooftop terrace",
+    "archiveFile": "overhead-view-of-guests-on-a-blue-lit-rooftop-terrace.webp"
+  },
+  "drone-024": {
+    "story": "City after dark",
+    "original": "DJI_20260801212701_0021_D.DNG",
+    "width": 2400,
+    "height": 1800,
+    "sizes": [
+      800,
+      1440,
+      2400
+    ],
+    "alt": "London rooftops and illuminated streets beneath a blue-hour sky",
+    "archiveFile": "london-rooftops-and-illuminated-streets-beneath-a-blue-hour-sky.webp"
+  },
+  "drone-038": {
+    "story": "City after dark",
+    "original": "DJI_20260801234358_0040_D.DNG",
+    "width": 2400,
+    "height": 1800,
+    "sizes": [
+      800,
+      1440,
+      2400
+    ],
+    "alt": "Moon above the London skyline and illuminated streets at night",
+    "archiveFile": "moon-above-the-london-skyline-and-illuminated-streets-at-night.webp"
+  },
+  "drone-046": {
+    "story": "Places to gather",
+    "original": "DJI_20260806160107_0064_D.DNG",
+    "width": 2400,
+    "height": 1800,
+    "sizes": [
+      800,
+      1440,
+      2400
+    ],
+    "alt": "Overhead view of a blue basketball court surrounded by trees",
+    "archiveFile": "overhead-view-of-a-blue-basketball-court-surrounded-by-trees.webp"
+  },
+  "drone-056": {
+    "story": "City after dark",
+    "original": "DJI_20260806230455_0078_D.DNG",
+    "width": 2400,
+    "height": 1800,
+    "sizes": [
+      800,
+      1440,
+      2400
+    ],
+    "alt": "Aerial night view across a glass-roofed courtyard towards the city skyline",
+    "archiveFile": "aerial-night-view-across-a-glass-roofed-courtyard-towards-the-city-skyline.webp"
+  },
+  "drone-060": {
+    "story": "Rivers & gardens",
+    "original": "DJI_20260807180129_0084_D.DNG",
+    "width": 2400,
+    "height": 1800,
+    "sizes": [
+      800,
+      1440,
+      2400
+    ],
+    "alt": "Aerial view of riverside docks and high-rise buildings in daylight",
+    "archiveFile": "aerial-view-of-riverside-docks-and-high-rise-buildings-in-daylight.webp"
   }
 }
