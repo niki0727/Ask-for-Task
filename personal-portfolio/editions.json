@@ -246,5 +246,80 @@
     ],
     "alt": "Aerial view of riverside docks and high-rise buildings in daylight",
     "archiveFile": "aerial-view-of-riverside-docks-and-high-rise-buildings-in-daylight.webp"
+  },
+  "26": {
+    "story": "Aqua Nueva",
+    "original": "Lightroom 78682",
+    "width": 2048,
+    "height": 1315,
+    "sizes": [
+      720,
+      1280,
+      2048
+    ],
+    "alt": "Two guests in conversation in the evening light at Aqua Nueva.",
+    "archiveFile": "quiet-exchange-captured-between-two-people.webp"
+  },
+  "aqua-013": {
+    "story": "Aqua Nueva",
+    "original": "Lightroom 78699",
+    "width": 2048,
+    "height": 1362,
+    "sizes": [
+      720,
+      1280,
+      2048
+    ],
+    "alt": "Two guests sharing a laugh by a turquoise wall on the rooftop.",
+    "archiveFile": "two-guests-sharing-a-laugh-on-the-aqua-nueva-terrace.webp"
+  },
+  "aqua-017": {
+    "story": "Aqua Nueva",
+    "original": "Lightroom 78703",
+    "width": 2048,
+    "height": 1708,
+    "sizes": [
+      720,
+      1280,
+      2048
+    ],
+    "alt": "A group of friends in the sunlight on the Aqua Nueva terrace.",
+    "archiveFile": "guests-chatting-on-the-rooftop-terrace-at-sunset.webp"
+  },
+  "aqua-crowd": {
+    "story": "Aqua Nueva",
+    "original": "Lightroom 78481",
+    "width": 2048,
+    "height": 1362,
+    "sizes": [
+      720,
+      1280,
+      2048
+    ],
+    "alt": "Hands raised above the crowd, seen from behind the decks."
+  },
+  "aqua-daylight": {
+    "story": "Aqua Nueva",
+    "original": "Lightroom 78698",
+    "width": 2048,
+    "height": 1516,
+    "sizes": [
+      720,
+      1280,
+      2048
+    ],
+    "alt": "A DJ holding a drink in one hand as she adjusts the mixer with the other."
+  },
+  "fashion-booth": {
+    "story": "FashionTV",
+    "original": "NP-46.jpg",
+    "width": 2048,
+    "height": 1363,
+    "sizes": [
+      720,
+      1280,
+      2048
+    ],
+    "alt": "A DJ framed by red curtains, a mirrored ceiling and a row of table lamps at FashionTV."
   }
 }

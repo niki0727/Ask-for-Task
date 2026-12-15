@@ -22,6 +22,9 @@ PHOTOS = {}
 CONTACT = "/contact/"
 # Values below describe the visible frame where the legacy label was an editing note.
 ALT = {
+    "09": "A microphone in front of red lights at FashionTV.",
+    "27": "A guest looks back over her shoulder in front of the FashionTV sign.",
+    "48": "A basketball player reaches up for a shot by the fence.",
     "24": "A DJ in narrow sunglasses turns into the last light filtering through trees.",
     "14": "London Grand Coffee’s black shopfront between white columns.",
     "46": "A player slides across the ice in front of goal.",
@@ -78,6 +81,15 @@ def edition(key, story):
                 height=item["height"], alt=item["alt"])
 
 
+def local_photo(href, attrs):
+    candidates = []
+    for entry in attrs["srcset"].split(","):
+        source, width = entry.strip().split()
+        candidates.append(f"{copy_image(source)} {width}")
+    return dict(src=copy_image(attrs["src"]), full=copy_image(href), sizes=", ".join(candidates),
+                width=attrs["width"], height=attrs["height"], alt=ALT.get(attrs.get("data-key"), attrs["alt"]))
+
+
 def load_photographs():
     registry = json.loads((ROOT.parent / "company-ops/photography-rights-register.json").read_text())
     cleared = {(s["route"], s["story"]) for s in registry["stories"] if s["status"] == "cleared"}
@@ -100,13 +112,7 @@ def load_photographs():
                 item = parser.images[key]
                 if item["story"] != project["story"]:
                     raise ValueError(f'Image {key} belongs to {item["story"]}')
-                candidates = []
-                for entry in item["srcset"].split(","):
-                    source, width = entry.strip().split()
-                    candidates.append(f"{copy_image(source)} {width}")
-                PHOTOS[key] = dict(src=copy_image(item["src"]), full=copy_image(item["file"]),
-                                   sizes=", ".join(candidates), width=item["width"], height=item["height"],
-                                   alt=ALT.get(key, item["alt"]))
+                PHOTOS[key] = local_photo(item["file"], {**item, "data-key": key})
 
 
 def photo(key, sizes, priority=False):
@@ -123,7 +129,9 @@ def arrow():
 
 def navlink(path, text, current):
     active = ' aria-current="page"' if path == current else ""
-    if path == "/work/" and current.startswith(("/work/", "/archive/")) and path != current:
+    if path == "/work/" and current.startswith("/work/") and path != current:
+        active = ' aria-current="true"'
+    if path == "/archive/" and current.startswith("/archive/") and path != current:
         active = ' aria-current="true"'
     return f'<a href="{path}"{active}>{text}</a>'
 
@@ -134,7 +142,7 @@ def page(path, title, description, body, image=None, kind="WebPage", image_urls=
     if not path.startswith("/") or not path.endswith("/"):
         raise ValueError(f"Page path must start and end with /: {path}")
     PAGES[path] = image_urls or []
-    image = image or PHOTOS["work-0906"]["full"]
+    image = image or PHOTOS["greece-white-wall"]["full"]
     full_image = image if image.startswith("https://") else SITE + image
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": kind, "@id": SITE + path + "#page", "url": SITE + path,
@@ -143,7 +151,9 @@ def page(path, title, description, body, image=None, kind="WebPage", image_urls=
         {"@type": "Person", "@id": SITE + "/about/#nikita", "name": "Nikita Piazenko",
          "url": SITE + "/about/", "sameAs": ["https://www.instagram.com/piazenko_nikita/", ADOBE + "/"]}]}
     nav = "".join(navlink(link, label, path) for link, label in
-                  [("/work/", "Work"), ("/film/", "Films"), ("/about/", "About"), ("/services/", "Commissions")])
+                  [("/work/", "Work"), ("/film/", "Films"), ("/archive/", "Archive"), ("/about/", "About"), ("/services/", "Commissions")])
+    name = "Nikita <i>Piazenko</i>"
+    signature = f'<a href="/" class="signature" aria-label="Nikita Piazenko, home">{name}</a>' if path != "/" else ""
     body_class = "home" if path == "/" else "inside"
     main_class = "" if path == "/" else "frame"
     if path == "/about/":
@@ -155,14 +165,14 @@ def page(path, title, description, body, image=None, kind="WebPage", image_urls=
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{escape(full_image)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f8f6f1">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/instrument-serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/newsreader-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css"><script type="application/ld+json">{json.dumps(schema, ensure_ascii=False).replace("<", "&lt;")}</script></head>
 <body class="{body_class}"><a class="skip" href="#main">Skip to content</a><header class="site-header frame">
-<a href="/" class="signature" aria-label="np. — Nikita Piazenko, home">n<span>p</span>.</a><nav id="navigation" aria-label="Main navigation">{nav}</nav>
+{signature}<nav id="navigation" aria-label="Main navigation">{nav}</nav>
 <div class="header-end"><a href="/contact/">Get in touch {arrow()}</a><button type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button></div>
 </header><script src="/nav.js" defer></script>
 <main id="main" class="{main_class}">{body}</main>
-<footer class="frame footer"><a class="footer-name" href="/">Nikita Piazenko</a>
+<footer class="frame footer"><a class="footer-name" href="/">{name}</a>
 <div class="footer-links"><a href="/out/instagram">Instagram {arrow()}</a><a href="/contact/">Contact {arrow()}</a></div>
 <p class="fine">Commercial enquiries handled by <a href="https://askfortask.co.uk/">ASK FOR TASK LTD</a>.</p></footer></body></html>"""
     folder = DIST / path.lstrip("/")
@@ -178,13 +188,25 @@ def cover_key(project):
     return project.get("cover", project["images"][0])
 
 
+SUBJECTS = {
+    "portraits": "Fashion & portraits", "events": "Events & music",
+    "hospitality": "Food & interiors", "sport": "Sport",
+    "places": "Places & aerial", "objects": "Still life",
+}
+GROUPS = {"people": "portraits", "events": "events", "hospitality": "hospitality",
+          "sport": "sport", "travel": "places", "aerial": "places", "streets": "places", "products": "objects"}
+CROSS_LIST = {"fashiontv": "portraits", "the-botree": "hospitality", "coodie": "hospitality"}
+GRID_SIZE = "(max-width: 700px) 45vw, (max-width: 950px) 46vw, (max-width: 1750px) 30vw, 525px"
+
+
 def project_link(project, sizes, priority=False):
+    subjects = " ".join(filter(None, (GROUPS[project["source"]], CROSS_LIST.get(project["slug"]))))
     detail = project.get("credit", project["discipline"])
     if project.get("place"):
         detail += " · " + project["place"]
-    return (f'<a class="plate" href="{project_url(project)}">'
+    return (f'<a class="plate" data-subjects="{subjects}" href="{project_url(project)}">'
             f'{photo(cover_key(project), sizes, priority)}'
-            f'<span class="caption"><strong>{escape(project["title"])} {arrow()}</strong>'
+            f'<span class="caption"><strong>{escape(project["title"])}</strong>'
             f'<span>{escape(detail)}</span></span></a>')
 
 
@@ -198,13 +220,19 @@ def contact_link(label="Enquire about a project", reference=None):
 
 
 def work_index():
-    cards = "".join(project_link(p, "(max-width: 700px) 92vw, 46vw", i < 2)
-                    for i, p in enumerate(PROJECTS))
+    filters = '<a href="/work/" data-subject="" aria-current="true">All</a>'
+    filters += "".join(f'<a href="/work/?subject={key}" data-subject="{key}">{escape(label)}</a>'
+                       for key, label in SUBJECTS.items())
+    cards = "".join(project_link(p, GRID_SIZE, i == 0) for i, p in enumerate(PROJECTS))
     page("/work/", "Selected photography — Nikita Piazenko",
-         "Photo stories by Nikita Piazenko, from an Elysium Lifestyle cover shoot to London hospitality, Vilnius nightlife and the Greek coast.",
-         f'<div class="page-head" id="selected-work"><h1>Selected work</h1><a class="quiet-link" href="/archive/">Full archive {arrow()}</a></div>'
-         f'<div class="projects-grid">{cards}</div><div class="end-project">{link_row("/film/", "Moving image", "Watch three films")}</div>',
-         kind="CollectionPage", image_urls=[PHOTOS[cover_key(p)]["full"] for p in PROJECTS])
+         "Photography by Nikita Piazenko, from FashionTV and an Elysium Lifestyle cover to restaurant interiors, sport and the Greek coast.",
+         f'<div class="page-head work-head" id="selected-work"><h1>Selected work</h1><a class="quiet-link" href="/archive/">Full archive {arrow()}</a></div>'
+         f'<nav class="subjects" aria-label="Filter work by subject" hidden>{filters}</nav>'
+         '<span class="visually-hidden" role="status" id="result-count"></span>'
+         f'<div class="projects-grid">{cards}</div><script src="/subjects.js" defer></script>'
+         f'<div class="end-project">{link_row("/archive/", "Archive", "Browse all collections")}{link_row("/film/", "Films", "Watch three films")}</div>',
+         image=PHOTOS[cover_key(PROJECTS[0])]["full"], kind="CollectionPage",
+         image_urls=[PHOTOS[cover_key(p)]["full"] for p in PROJECTS])
 
 
 def films():
@@ -226,38 +254,18 @@ def films():
 
 
 def opening():
-    # The mobile covers are alternate frames from each shoot, chosen for a tall screen.
-    slides = [
-        ("open-air", "work-0906", "24"),
-        ("see-greece", "greece-ferry", "greece-white-wall"),
-        ("district-29", "district29-069", "vilnius-7939"),
-        ("ice-hockey", "77", "83"),
-    ]
-    panels = []
-    for i, (slug, wide, tall) in enumerate(slides):
-        project = BY_SLUG[slug]
-        portrait = PHOTOS[tall]
-        picture = (f'<picture><source media="(max-aspect-ratio: 4/5)" srcset="{portrait["sizes"]}" sizes="max(100vw, {round(int(portrait["width"])/int(portrait["height"])*94)}svh)">'
-                   + photo(wide, "max(100vw, 141svh)", i == 0) + '</picture>')
-        link = (f'<a class="opening-image" data-title="{escape(project["title"])}" href="{project_url(project)}" '
-                f'aria-label="View {project["title"]} story">{picture}</a>')
-        panels.append(link if i == 0 else f'<template>{link}</template>')
-    first = BY_SLUG[slides[0][0]]
-    return (f'<section class="opening" aria-label="Featured photography">'
-            f'<div class="opening-images">{"".join(panels)}</div>'
-            '<div class="opening-bottom frame"><div class="identity"><h1>Nikita Piazenko</h1>'
-            '<p>Photographer · Filmmaker · Creative <span>London &amp; on location</span></p></div>'
-            '<div class="story-switch"><div class="slide-controls" hidden>'
-            '<button type="button" data-back aria-label="Previous story">←</button>'
-            f'<span data-position>01 / {len(slides):02}</span>'
-            '<button type="button" data-forward aria-label="Next story">→</button></div>'
-            f'<a href="{project_url(first)}" data-story aria-live="polite">{first["title"]} {arrow()}</a></div></div></section>'
-            '<script defer src="/opening.js"></script>')
+    return ('<section class="opening" aria-label="Featured photography">'
+            '<a class="opening-image" href="/work/see-greece/" aria-label="See Greece, view the story">'
+            + photo("greece-white-wall", "(max-width: 700px) max(100vw, 49svh), max(48vw, 61svh)", True)
+            + f'<span>See Greece {arrow()}</span></a>'
+            '<div class="identity"><h1>Nikita <i>Piazenko</i></h1>'
+            '<p>Photography &amp; film <span>London &amp; on location</span></p></div>'
+            '<a class="explore" href="#selected-work">Explore work <span aria-hidden="true">↓</span></a></section>')
 
 
 def home():
-    chosen = ["see-greece", "the-botree", "district-29", "london-grand-coffee"]
-    cards = "".join(project_link(BY_SLUG[slug], "(max-width: 700px) 92vw, 46vw") for slug in chosen)
+    chosen = ["fashiontv", "curonian-lagoon", "mare-fabris", "basketball", "ce-la-vi", "aqua-nueva"]
+    cards = "".join(project_link(BY_SLUG[slug], GRID_SIZE) for slug in chosen)
     feature = ('<section class="published"><div class="published-text"><p class="eyeline">Elysium Lifestyle · June 2026</p>'
                '<h2>Liv Kirby</h2><p>A cover shoot in a walled garden.</p>'
                f'<a class="text-link" href="/work/liv-kirby/">View the story {arrow()}</a></div>'
@@ -265,15 +273,17 @@ def home():
                '<a class="published-print" href="/work/liv-kirby/#photo=elysium-cover">' + photo("elysium-cover", "(max-width: 700px) 36vw, 18vw") + '</a></section>')
     page("/", "Nikita Piazenko — Photographer & Filmmaker in London",
          "Explore Nikita Piazenko’s photography and film. Editorial portraits, music, live events, hospitality and personal work in London and on location.",
-         opening() + '<div class="frame">' + feature
+         opening() + '<div class="frame">'
          + '<section id="selected-work"><div class="section-title"><h2>Selected stories</h2><a class="quiet-link" href="/work/">All work '+arrow()+'</a></div>'
-         + f'<div class="projects-grid">{cards}</div></section>'
+         + f'<div class="projects-grid">{cards}</div>'
+         + f'<div class="browse-more"><a href="/work/">Browse {len(PROJECTS)} stories {arrow()}</a>'
+         + f'<a href="/archive/">Full archive {arrow()}</a></div></section>' + feature
          + '<section class="home-note"><div><h2>Behind the camera</h2>'
          + '<a href="/work/open-air/#photo=work-0927">' + photo("work-0927", "(max-width: 700px) 55vw, 25vw") + '</a></div>'
          + '<div><p>I’m Nikita. When I photograph a show, I want to remember what it felt like to be in the crowd. Sometimes that means turning my back to the stage.</p>'
          + f'<a href="/about/">About me {arrow()}</a></div></section>'
          + '<div class="home-end">' + link_row("/services/", "Commissions", "Plan a shoot") + link_row("/film/", "Films", "Watch the work") + '</div></div>',
-         image_urls=[PHOTOS[k]["full"] for k in ["work-0906", "24", "liv-kirby-roses", "elysium-cover"] + [cover_key(BY_SLUG[s]) for s in chosen]])
+         image_urls=[PHOTOS[k]["full"] for k in ["greece-white-wall", "liv-kirby-roses", "elysium-cover", "work-0927"] + [cover_key(BY_SLUG[s]) for s in chosen]])
 
 
 def story_frame(key, full=False):
@@ -345,9 +355,10 @@ def projects():
             body += '<div class="story-pair">' + "".join(story_frame(key) for key in pair) + '</div>'
         collection = archive[project["source"], project["story"]]
         archive_link = ""
-        if len(collection["photos"]) > len(images):
+        included = {EDITIONS.get(key, {}).get("archiveFile", Path(PHOTOS[key]["full"]).name) for key in images}
+        if any(Path(href).name not in included for href, _ in collection["photos"]):
             archive_url = f'/archive/{project["source"]}/#{collection["id"]}'
-            archive_link = f'<a href="{archive_url}">View all {len(collection["photos"])} photographs {arrow()}</a>'
+            archive_link = f'<a href="{archive_url}">Archive set · {len(collection["photos"])} photographs {arrow()}</a>'
         body += ('</article>' + book + viewer() + '<div class="end-project"><div class="story-links">'
                  + contact_link("Enquire about a similar shoot", project["slug"]) + archive_link + '</div>'
                  + link_row(project_url(following), following["title"], "Next story") + '</div>')
@@ -368,8 +379,8 @@ def about():
 def services():
     rows = [
         ("Portraits & editorial", "Portrait sittings, fashion stories and publication-ready edits.", "liv-kirby"),
-        ("Events & music", "From a room full of guests to a festival stage. Tell me the running order and the people you need in the edit.", "open-air"),
-        ("Hospitality & commercial", "Food, interiors, products and people at work, photographed for menus, campaigns and websites.", "london-grand-coffee"),
+        ("Events & music", "From a room full of guests to a festival stage. Tell me the running order and the people you need in the edit.", "fashiontv"),
+        ("Hospitality & commercial", "Food, interiors, products and people at work, photographed for menus, campaigns and websites.", "mare-fabris"),
         ("Film & aerial", "Short films, music videos and aerial photography. I plan each flight around access, airspace and weather at your location.", "london-from-above")]
     table = ""
     for title, text, slug in rows:
@@ -391,11 +402,11 @@ def contact():
     fragment = (ROOT / "contact-form.html").read_text()
     options = "".join(f'<option value="{p["slug"]}" data-cover="{PHOTOS[cover_key(p)]["src"]}">{escape(p["title"])}</option>' for p in PROJECTS)
     fragment = fragment.replace("<!-- project options -->", options)
-    image = PHOTOS["work-0906"]["src"]
+    image = PHOTOS["work-0850"]["src"]
     body = ('<div class="contact-layout"><div class="contact-intro"><h1>Get in touch</h1>'
             '<p>Tell me what you have in mind. I’ll reply with availability and the details I need for a quote.</p>'
             '<a class="enquiry-email" href="mailto:hello@nikitapiazenko.com">hello@nikitapiazenko.com</a>'
-            f'<a class="contact-example" href="/work/open-air/"><img src="{image}" alt=""><span>Open air</span> {arrow()}</a>'
+            f'<a class="contact-example" href="/work/fashiontv/"><img src="{image}" alt=""><span>FashionTV</span> {arrow()}</a>'
             '</div>' + fragment + '</div>')
     page(CONTACT, "Contact Nikita Piazenko — Photography & film enquiries", "Get in touch with Nikita Piazenko about photography, moving image or a creative commission in London and on location.",
          body, kind="ContactPage")
@@ -446,7 +457,7 @@ def render():
     services()
     contact()
     replacements = {item["archiveFile"]: key for key, item in EDITIONS.items() if "archiveFile" in item}
-    build_archive(DIST, page, replacements, edition)
+    build_archive(DIST, page, replacements, edition, local_photo, PROJECTS)
     not_found()
     sitemap()
     print(f"Built {len(PAGES)} public pages")

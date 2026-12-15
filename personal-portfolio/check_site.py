@@ -52,6 +52,18 @@ def check():
                 if variant.strip():
                     links.append((route, variant.strip().split()[0]))
     assert len(pages) == len(urls), (len(pages), len(urls))
+    # A single opening, and no work lost to empty filters or unpublished references.
+    assert sum(a.get("class") == "opening-image" for _, a in pages["/"].tags) == 1
+    work = pages["/work/"].tags
+    filters = {a["data-subject"] for _, a in work if a.get("data-subject")}
+    cards = {a["href"]: a["data-subjects"].split() for _, a in work if "data-subjects" in a}
+    assert set(cards) == {path for path in pages if path.startswith("/work/") and path != "/work/"}
+    assert filters == {subject for subjects in cards.values() for subject in subjects}
+    assert all(categories for categories in cards.values())
+    assert all(a["href"] in cards for _, a in pages["/"].tags if "data-subjects" in a)
+    assert all(a.get("href", "").startswith("/") for path, doc in pages.items()
+               for _, a in doc.tags if path.startswith("/archive/") and "data-frame" in a)
+
     for route, raw in links:
         url = urlsplit(urljoin(SITE + route, raw))
         if url.hostname == "askfortask.co.uk" and url.path.startswith("/portfolio/images/"):

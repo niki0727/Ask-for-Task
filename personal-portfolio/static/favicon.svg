@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="6" fill="#f8f6f1"/><text x="5" y="46" font-family="Georgia,serif" font-size="48" font-style="italic" letter-spacing="-5" fill="#24231f">np</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="3" y="3" width="58" height="58" rx="3" fill="#22221f"/>
+  <path fill="#f8f7f3" d="M3 19 61 24V45L3 41Z"/>
+  <path stroke="#22221f" stroke-width="4" d="M16 12 22 47"/>
+  <circle cx="34" cy="31" r="5" fill="#22221f"/>
+</svg>

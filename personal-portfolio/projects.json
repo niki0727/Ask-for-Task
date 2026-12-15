@@ -1,25 +1,53 @@
 [
   {
-    "slug": "open-air",
-    "title": "Open air",
-    "discipline": "Music & events",
+    "slug": "fashiontv",
+    "title": "FashionTV",
+    "discipline": "Fashion & events",
     "source": "events",
-    "story": "Highlights · Open air festival",
-    "description": "The sun came through the trees just behind the decks. I stayed with the DJ for a portrait, then turned around to see who was listening.",
+    "story": "FashionTV",
+    "description": "A portrait in pink feathers opens the evening at FashionTV. Across the room the same red light falls on the ice sculpture, the velvet seats and the DJ’s hands.",
     "images": [
-      "work-0906",
-      "24",
-      "work-1012",
-      "work-0913",
-      "work-0927",
-      "work-0939",
-      "work-0948",
-      "58",
-      "57"
-    ],
-    "credit": "Highlights festival",
-    "note": "From behind the decks, the crowd fills the frame. A few steps into it, you can pick out a conversation, a camera held up, an arm around a friend.",
-    "breakAfter": 3
+      "work-0850",
+      "fashion-venue-red",
+      "fashion-drive-052",
+      "27",
+      "adobe-events-004",
+      "09",
+      "fashion-drive-068",
+      "work-0875",
+      "fashion-booth"
+    ]
+  },
+  {
+    "slug": "curonian-lagoon",
+    "title": "Curonian Lagoon",
+    "discipline": "Portraits",
+    "source": "people",
+    "story": "Curonian Lagoon · Portrait study",
+    "description": "The first portrait catches him looking back over his shoulder. In the last, he’s a small figure among the reeds at the water’s edge.",
+    "images": [
+      "adobe-portraits-017",
+      "adobe-portraits-014",
+      "adobe-portraits-022",
+      "adobe-portraits-020"
+    ]
+  },
+  {
+    "slug": "mare-fabris",
+    "title": "Mare Fabris Osteria",
+    "discipline": "Food & hospitality",
+    "source": "hospitality",
+    "story": "Mare Fabris Osteria",
+    "description": "Lunch outside Mare Fabris. The green door behind the table brings out the red in the cherry tomatoes, the salmon and the wine.",
+    "images": [
+      "adobe-food-029",
+      "adobe-food-026",
+      "italian-028",
+      "adobe-food-031",
+      "italian-034",
+      "adobe-food-035",
+      "italian-037"
+    ]
   },
   {
     "slug": "liv-kirby",
@@ -41,6 +69,42 @@
     "credit": "Elysium Lifestyle · June 2026",
     "breakAfter": 3,
     "note": "I wanted the garden to have a part in the sitting. At the chessboard I stepped back. By the roses, I let the flowers come between us."
+  },
+  {
+    "slug": "aqua-nueva",
+    "title": "Aqua Nueva",
+    "discipline": "Music & events",
+    "source": "events",
+    "story": "Aqua Nueva",
+    "description": "An afternoon on the terrace, through to the last few hours of the night. I photographed the DJ in daylight and turned the camera back on the crowd after dark.",
+    "images": [
+      "aqua-daylight",
+      "aqua-013",
+      "aqua-017",
+      "adobe-events-043",
+      "26",
+      "adobe-events-042",
+      "aqua-crowd"
+    ],
+    "place": "London",
+    "cover": "aqua-crowd"
+  },
+  {
+    "slug": "basketball",
+    "title": "Basketball",
+    "discipline": "Sport",
+    "source": "sport",
+    "story": "Basketball",
+    "description": "A jump shot, a follow-through and the pause by the fence between plays. The brickwork behind the court gives away just how high the players get.",
+    "images": [
+      "84",
+      "sports-0024",
+      "sports-0010",
+      "48",
+      "sports-0014",
+      "sports-0026",
+      "sports-0031"
+    ]
   },
   {
     "slug": "see-greece",
@@ -66,6 +130,36 @@
     "cover": "greece-swimmer"
   },
   {
+    "slug": "ce-la-vi",
+    "title": "CÉ LA VI",
+    "discipline": "Interiors",
+    "source": "hospitality",
+    "story": "CE LA VI · Interiors",
+    "description": "Sunlight reaches across an empty table. Through the shelves of wine bottles, you can still make out the skyline.",
+    "images": [
+      "63",
+      "celavi-drive-006",
+      "64",
+      "celavi-drive-4881"
+    ]
+  },
+  {
+    "slug": "soho-in-motion",
+    "title": "Soho in motion",
+    "discipline": "Fashion & portraiture",
+    "place": "London",
+    "source": "people",
+    "story": "Soho · In motion",
+    "description": "An orange dress moving through Soho. The edit follows it past shopfronts and down to the paving stones, where the hem brushes a pair of platform boots.",
+    "images": [
+      "22",
+      "fresh-1159",
+      "fresh-1179",
+      "23",
+      "21"
+    ]
+  },
+  {
     "slug": "the-botree",
     "title": "The BoTree",
     "discipline": "Events & hospitality",
@@ -86,6 +180,23 @@
     "credit": "My Soho Times"
   },
   {
+    "slug": "kai-covent-garden",
+    "title": "Kai in Covent Garden",
+    "discipline": "Street portraits",
+    "source": "people",
+    "story": "Kai · Covent Garden",
+    "description": "A walk with Kai through Covent Garden, from the Underground entrance into the softer light of the covered market.",
+    "images": [
+      "adobe-portraits-030",
+      "adobe-portraits-031",
+      "adobe-portraits-032",
+      "remainder-0677",
+      "remainder-0689",
+      "remainder-0693"
+    ],
+    "place": "London"
+  },
+  {
     "slug": "district-29",
     "title": "District 29",
     "discipline": "Music & nightlife",
@@ -103,41 +214,39 @@
       "vilnius-8504",
       "08"
     ],
-    "cover": "vilnius-7939",
+    "cover": "vilnius-7118",
     "breakAfter": 5,
     "note": "At Gallery 1986, the ceiling drops into darkness. The crowd appears for a second at a time."
   },
   {
-    "slug": "soho-in-motion",
-    "title": "Soho in motion",
-    "discipline": "Fashion & portraiture",
-    "place": "London",
-    "source": "people",
-    "story": "Soho · In motion",
-    "description": "An orange dress moving through Soho. The edit follows it past shopfronts and down to the paving stones, where the hem brushes a pair of platform boots.",
+    "slug": "bocca-in-cielo",
+    "title": "Bocca in Cielo",
+    "discipline": "Food & hospitality",
+    "source": "hospitality",
+    "story": "Bocca in Cielo",
+    "description": "A telephone on the table and a pizza by the window. I like the photograph of the first slice coming away, with the cheese still stretching back to the plate.",
     "images": [
-      "22",
-      "fresh-1159",
-      "fresh-1179",
-      "23",
-      "21"
+      "adobe-food-018",
+      "adobe-food-016",
+      "adobe-food-019",
+      "italian-021",
+      "italian-023",
+      "italian-024"
     ]
   },
   {
-    "slug": "london-grand-coffee",
-    "title": "London Grand Coffee",
-    "discipline": "Food & hospitality",
+    "slug": "london-streets",
+    "title": "Light & geometry",
+    "discipline": "Street",
     "place": "London",
-    "source": "hospitality",
-    "story": "London Grand Coffee",
-    "description": "Six photographs, from a pour at the counter to an affogato. At the window, the street becomes part of the photograph.",
+    "source": "streets",
+    "story": "Light & geometry",
+    "description": "London on foot. I followed patches of sunlight across pavements and façades, waiting for people and birds to cross the frame.",
     "images": [
-      "12",
-      "14",
-      "10",
-      "13",
-      "adobe-food-003",
-      "45"
+      "32",
+      "33",
+      "69",
+      "35"
     ]
   },
   {
@@ -158,6 +267,29 @@
     ]
   },
   {
+    "slug": "open-air",
+    "title": "Open air",
+    "discipline": "Music & events",
+    "source": "events",
+    "story": "Highlights · Open air festival",
+    "description": "The sun came through the trees just behind the decks. I stayed with the DJ for a portrait, then turned around to see who was listening.",
+    "images": [
+      "work-0906",
+      "24",
+      "work-1012",
+      "work-0913",
+      "work-0927",
+      "work-0939",
+      "work-0948",
+      "58",
+      "57"
+    ],
+    "credit": "Highlights festival",
+    "note": "From behind the decks, the crowd fills the frame. A few steps into it, you can pick out a conversation, a camera held up, an arm around a friend.",
+    "breakAfter": 3,
+    "cover": "work-0939"
+  },
+  {
     "slug": "london-from-above",
     "title": "London from above",
     "discipline": "Aerial",
@@ -172,17 +304,19 @@
     ]
   },
   {
-    "slug": "portugal",
-    "title": "The last light",
-    "discipline": "Travel",
-    "place": "Portugal",
-    "source": "travel",
-    "story": "Portugal",
-    "description": "Three views from Portugal. A figure stands at the edge of a rock arch, the lighthouse catches the evening sky, and a white chapel sits among the leaves.",
+    "slug": "coodie",
+    "title": "COODIE",
+    "discipline": "Music & events",
+    "source": "events",
+    "story": "COODIE · Café session",
+    "description": "On one side of the counter, the last of the icing goes on the pastries. On the other, the DJ has already started.",
     "images": [
-      "87",
-      "88",
-      "89"
+      "fresh-0494",
+      "fresh-0507",
+      "fresh-0477",
+      "fresh-0528",
+      "fresh-0555",
+      "fresh-0518"
     ]
   },
   {
@@ -199,18 +333,35 @@
     ]
   },
   {
-    "slug": "london-streets",
-    "title": "Light & geometry",
-    "discipline": "Street",
+    "slug": "london-grand-coffee",
+    "title": "London Grand Coffee",
+    "discipline": "Food & hospitality",
     "place": "London",
-    "source": "streets",
-    "story": "Light & geometry",
-    "description": "London on foot. I followed patches of sunlight across pavements and façades, waiting for people and birds to cross the frame.",
+    "source": "hospitality",
+    "story": "London Grand Coffee",
+    "description": "Six photographs, from a pour at the counter to an affogato. At the window, the street becomes part of the photograph.",
     "images": [
-      "32",
-      "33",
-      "69",
-      "35"
+      "12",
+      "14",
+      "10",
+      "13",
+      "adobe-food-003",
+      "45"
+    ],
+    "cover": "13"
+  },
+  {
+    "slug": "portugal",
+    "title": "The last light",
+    "discipline": "Travel",
+    "place": "Portugal",
+    "source": "travel",
+    "story": "Portugal",
+    "description": "Three views from Portugal. A figure stands at the edge of a rock arch, the lighthouse catches the evening sky, and a white chapel sits among the leaves.",
+    "images": [
+      "87",
+      "88",
+      "89"
     ]
   }
 ]
