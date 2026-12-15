@@ -5,12 +5,27 @@
   const requested = new URLSearchParams(location.search).get('reference');
   if (requested && [...reference.options].some(option => option.value === requested)) {
     reference.value = requested;
+    reference.selectedOptions[0].defaultSelected = true;
     reference.closest('label').hidden = false;
   }
+  const example = document.querySelector('.contact-example');
+  const cover = example.querySelector('img');
+  const label = example.querySelector('span');
+  const fallback = { path:example.href, src:cover.src, title:label.textContent };
+  function showReference() {
+    const option = reference.selectedOptions[0];
+    example.href = option.value ? '/work/' + option.value + '/' : fallback.path;
+    cover.src = option.dataset.cover || fallback.src;
+    label.textContent = option.value ? option.textContent : fallback.title;
+    example.classList.toggle('referenced', Boolean(option.value));
+  }
+  showReference();
+  reference.addEventListener('change', showReference);
+  window.addEventListener('pageshow', showReference);
   if (!window.crypto?.randomUUID || !window.fetch) return;
   const status = form.querySelector('[role=status]');
   const button = form.querySelector('button[type=submit]');
-  const uncertain = 'Delivery could not be confirmed. Try again or use the email link below.';
+  const uncertain = 'Delivery could not be confirmed. Try again or email Nikita directly.';
   let previousBody;
   let key;
   form.addEventListener('submit', async event => {
@@ -33,6 +48,7 @@
       status.textContent = result.message || uncertain;
       if (response.ok && result.ok) {
         form.reset();
+        showReference();
         previousBody = undefined;
       }
     } catch {

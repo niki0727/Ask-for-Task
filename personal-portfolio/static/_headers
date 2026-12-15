@@ -9,3 +9,6 @@
 
 /fonts/*
   Cache-Control: public, max-age=604800
+
+/editions/*
+  Cache-Control: public, max-age=604800

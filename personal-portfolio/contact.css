@@ -17,3 +17,19 @@
 .enquiry-email{overflow-wrap:anywhere}
 @media(max-width:600px){.enquiry-pair{grid-template-columns:minmax(0,1fr);gap:1.35rem}}
 .enquiry-form [hidden]{display:none}
+.contact-layout { border-top: 1px solid var(--ink); padding-top: clamp(36px,5vw,82px); display:grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); gap:8vw; align-items:start; }
+.contact-intro h1 { font-size:clamp(62px,7vw,125px); }
+.contact-intro p { margin:1.2em 0 .85em; font-size:clamp(18px,1.4vw,25px); max-width:37ch; text-wrap:pretty; }
+.contact-example { margin-top:clamp(30px,3vw,60px); display:block; font-size:14px; width:fit-content; max-width:100%; text-decoration:none; }
+.contact-example:hover span:first-of-type { text-decoration:underline; }
+.contact-example img { max-height:40svh; width:auto; margin-bottom:10px; }
+.contact-example .arrow { margin-left:.3em; }
+.contact-layout .enquiry-form { margin-top:10px; }
+.enquiry-form button:hover { background:#44443e; }
+@media(max-width:850px) {
+  .contact-layout { grid-template-columns:minmax(0,1fr); gap:24px; }
+  .contact-intro p { margin:.9em 0 .6em; }
+  .contact-example { display:none; }
+  .contact-example.referenced { display:flex; gap:10px; align-items:center; margin-top:24px; }
+  .contact-example img { width:80px; height:62px; object-fit:contain; object-position:left; margin:0; }
+}

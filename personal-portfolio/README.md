@@ -6,11 +6,19 @@ The personal portfolio publishes on nikitapiazenko.com. The commercial studio, b
 
 From the repository root, run `python3 personal-portfolio/build.py`. Python’s standard library builds HTML into `personal-portfolio/dist/`. To preview the static pages locally, run `python3 -m http.server 8117 --directory personal-portfolio/dist`. A static preview cannot send an enquiry. Use the Worker for a delivery test.
 
-Edit `personal-portfolio/projects.json` to change the homepage order, titles, credits or selected frames. The homepage cover story and its featured projects are chosen in the home() template in build.py. Each entry identifies a source collection, its registered story and the image keys in display order. Keys come from the corresponding gallery in `public/portfolio/`. Keep slugs stable for shared links. A new project in the manifest gains its own page, internal links and sitemap entry on rebuild.
+Edit `personal-portfolio/projects.json` to change the Work index order, titles, credits or selected frames. In `build.py`, use `opening()` to choose the landscape and phone photographs for each lead story. Use `home()` to select the projects beneath the magazine feature. Each entry identifies a source collection, its registered story and the image keys in display order. Keys come from the corresponding gallery in `public/portfolio/`. Keep slugs stable for shared links. A new project in the manifest gains its own page, internal links and sitemap entry on rebuild.
 
 Keep original photographs separately. Add web exports with descriptive alt text, accurate dimensions and responsive variants through the existing A4T portfolio preparation workflow. Record publication permission in the photography rights register before selecting a new story. The build reuses the approved exports without recompression. The full archive serves existing image URLs and attributes. Record domain-limited permission separately and link back to its permitted publication.
 
 Use `personal-portfolio/static/site.css` for the editorial layout and `build.py` for shared templates and written pages. Hosting, email configuration and rollback commands are in HOSTING.md.
+
+## Adding a new edit
+
+Keep full-size originals, print proofs, Lightroom catalogues and private contact sheets outside the web tree. For a new edited photograph, place only its approved, colour-managed WebP copies in `personal-portfolio/static/editions/`. Name each file with its key and width, for example `greece-ferry-1440.webp`. In `editions.json`, record the original filename, the cleared source story, the available widths, the largest export’s dimensions and a description. Add the key to its project in `projects.json` in display order. Photo keys appear in shareable links. Keep them stable.
+
+The rooftop portrait uses NP1_5051 from the photographer’s own collection. The book preview uses the cover and four spreads from the See Greece Part 1 print layout, pages 6–13. Each page opens independently. Change the selected pages in `see_greece_book()` and keep descriptions in sync. The original book and photographs stay on the owner’s drives. Video continues to stream from the original Adobe players. Verify playback after changing Adobe visibility settings.
+
+Run `python3 personal-portfolio/build.py`, `python3 personal-portfolio/check_site.py` and `npm run check` from the repository root before deployment. Check a desktop and a phone layout, tap through the book, share a photograph and follow its project enquiry link. The static check rejects ambiguous photo links, orphaned editions and unmatched project references. See HOSTING.md for deployment and recovery, and CONTACT.md for delivery checks.
 
 ## Migration map
 

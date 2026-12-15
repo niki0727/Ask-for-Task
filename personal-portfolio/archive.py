@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from shutil import copyfile
 from urllib.parse import urljoin
+from viewer import viewer
 
 HERE = Path(__file__).resolve().parent
 PORTFOLIO = HERE.parent / "public" / "portfolio"
@@ -59,8 +60,7 @@ def thumbnail(photo, cover=False):
 
 
 def build_archive(dist, page):
-    for asset in ("archive.css", "archive.js"):
-        copyfile(HERE / asset, dist / asset)
+    copyfile(HERE / "archive.css", dist / "archive.css")
     style = '<link rel="stylesheet" href="/archive.css">'
     rights = json.loads((HERE.parent / "company-ops/photography-rights-register.json").read_text())
     cleared = {(s["route"], s["story"]) for s in rights["stories"] if s["status"] == "cleared"}
@@ -86,18 +86,16 @@ def build_archive(dist, page):
                 key = Path(href).stem
                 frames.append(f'<a href="{A4T}{escape(href)}" data-frame="{escape(key)}">{thumbnail(photo)}</a>')
             notes = "".join(f"<p>{escape(note)}</p>" for note in story["notes"])
-            sections.append(f'<details id="{sid}"><summary><h2>{name}</h2><span>{len(frames)} images</span></summary>{notes}<div class="ar-frames">{"".join(frames)}</div></details>')
+            cover = story["photos"][0][1]
+            preview = f'<img src="{A4T}{escape(cover["src"])}" alt="" width="90" height="70" loading="lazy">'
+            sections.append(f'<details id="{sid}" data-gallery><summary>{preview}<h2>{name}</h2><span>{len(frames)} images</span></summary>{notes}<div class="ar-frames">{"".join(frames)}</div></details>')
         path = f"/archive/{slug}/"
         cover = gallery.stories[0]["photos"][0]
         index.append(f'<a href="{path}">{thumbnail(cover, True)}<span>{escape(title)} ↗</span></a>')
-        viewer = ('<dialog class="ar-viewer" aria-label="Photograph viewer"><div>'
-                  '<button type="button" data-close>Close</button><img alt="">'
-                  '<nav aria-label="Photograph controls"><button type="button" data-prev>Previous</button>'
-                  '<span aria-live="polite"></span><button type="button" data-next>Next</button></nav></div></dialog>')
         body = (f'{style}<div class="ar"><a href="/archive/">← Archive</a><h1>{escape(title)}</h1>'
                 f'<p>{escape(gallery.description)}</p><div class="ar-stories">{"".join(sections)}</div>'
-                f'{viewer}<script src="/archive.js" defer></script></div>')
-        page(path, f"{title} archive", gallery.description, body, image=A4T+cover[0], kind="CollectionPage", image_urls=image_urls)
+                f'{viewer()}</div>')
+        page(path, f"{title} archive | Nikita Piazenko", gallery.description, body, image=A4T+cover[0], kind="CollectionPage", image_urls=image_urls)
     page("/archive/", "Photographic archive", "Browse Nikita Piazenko’s photographic collections and complete stories.",
          f'{style}<div class="ar"><a href="/work/">← Selected work</a><h1>Archive</h1><div class="ar-index" id="collections">{"".join(index)}</div></div>',
          image=A4T + cover[0], kind="CollectionPage")

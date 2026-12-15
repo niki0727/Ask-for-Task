@@ -5,14 +5,14 @@
     <label>Your name<input name="name" autocomplete="name" maxlength="160" required></label>
     <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
   </div>
+  <label>What would you like to make?<textarea name="message" rows="5" maxlength="3400" required></textarea></label>
+  <details><summary>Add project details, dates or budget</summary>
   <div class="enquiry-pair">
     <label>Company or project <small>(optional)</small><input name="company" autocomplete="organization" maxlength="160"></label>
     <label>Project type <small>(optional)</small><select name="type">
       <option value="">Select a type</option><option>Portrait or editorial</option><option>Music or event</option><option>Hospitality or brand</option><option>Aerial photography or film</option><option>Other creative project</option>
     </select></label>
   </div>
-  <label>Tell me about your project<textarea name="message" rows="5" maxlength="3400" required></textarea></label>
-  <details><summary>Add a location, date or budget</summary>
     <label>Location<input name="location" maxlength="160" placeholder="City, venue or region"></label>
     <div class="enquiry-pair">
       <label>Preferred date<input name="targetDate" type="date"></label>
@@ -24,5 +24,4 @@
   <button type="submit">Send enquiry</button>
   <p class="enquiry-status" role="status" aria-live="polite"></p>
 </form>
-<p class="enquiry-email">Email directly at <a href="mailto:hello@nikitapiazenko.com">hello@nikitapiazenko.com</a>.</p>
 <script defer src="/contact.js"></script>

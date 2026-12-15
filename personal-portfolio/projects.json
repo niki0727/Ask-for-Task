@@ -1,12 +1,111 @@
 [
   {
-    "slug": "ice-hockey",
-    "title": "At the boards",
-    "discipline": "Sport",
-    "source": "sport",
-    "story": "Ice hockey",
-    "description": "At the edge of the rink, the game comes within arm’s reach. After the scramble for the puck, I followed the players back to the bench.",
-    "images": ["77", "78", "82", "79", "83"]
+    "slug": "open-air",
+    "title": "Open air",
+    "discipline": "Music & events",
+    "source": "events",
+    "story": "Highlights · Open air festival",
+    "description": "The sun came through the trees just behind the decks. I stayed with the DJ for a portrait, then turned around to see who was listening.",
+    "images": [
+      "work-0906",
+      "24",
+      "work-1012",
+      "work-0913",
+      "work-0927",
+      "work-0939",
+      "work-0948",
+      "58",
+      "57"
+    ],
+    "credit": "Highlights festival",
+    "note": "From behind the decks, the crowd fills the frame. A few steps into it, you can pick out a conversation, a camera held up, an arm around a friend.",
+    "breakAfter": 3
+  },
+  {
+    "slug": "liv-kirby",
+    "title": "Liv Kirby",
+    "discipline": "Editorial portraiture",
+    "source": "people",
+    "story": "Liv Kirby · Garden editorial",
+    "description": "For the June cover of Elysium Lifestyle, I photographed Liv Kirby in a walled garden. The pink of her dress turned up again in the roses.",
+    "images": [
+      "liv-kirby-roses",
+      "work-1066",
+      "liv-kirby-window",
+      "work-1074",
+      "work-1095",
+      "liv-kirby-garden",
+      "work-1092",
+      "elysium-cover"
+    ],
+    "credit": "Elysium Lifestyle · June 2026",
+    "breakAfter": 3,
+    "note": "I wanted the garden to have a part in the sitting. At the chessboard I stepped back. By the roses, I let the flowers come between us."
+  },
+  {
+    "slug": "see-greece",
+    "title": "See Greece",
+    "discipline": "Personal project",
+    "source": "travel",
+    "story": "Greece · Coast to evening",
+    "description": "Nine photographs from my book, See Greece. This selection starts at the harbour, takes a detour past a parked car and a bus shelter, then finds its way back to the sea.",
+    "images": [
+      "greece-greek-harbour",
+      "greece-roadside",
+      "greece-blue-shelter",
+      "greece-white-wall",
+      "greece-swimmer",
+      "greece-parasol",
+      "greece-blue-truck",
+      "greece-empty-terrace",
+      "greece-ferry"
+    ],
+    "credit": "Photobook",
+    "note": "Blue keeps turning up. First on the roadside, then across the whole frame. By the time the ferry leaves, there’s barely any colour left.",
+    "breakAfter": 3,
+    "cover": "greece-swimmer"
+  },
+  {
+    "slug": "the-botree",
+    "title": "The BoTree",
+    "discipline": "Events & hospitality",
+    "source": "events",
+    "story": "My Soho Times · The BoTree",
+    "description": "An evening with My Soho Times in London. A green jacket at the door, red trousers at the bar and a familiar hat that turns up again as the light goes down.",
+    "images": [
+      "adobe-events-075",
+      "adobe-events-062",
+      "adobe-events-068",
+      "adobe-events-069",
+      "adobe-events-078",
+      "adobe-events-083",
+      "adobe-events-080",
+      "adobe-events-085"
+    ],
+    "place": "London",
+    "credit": "My Soho Times"
+  },
+  {
+    "slug": "district-29",
+    "title": "District 29",
+    "discipline": "Music & nightlife",
+    "place": "Vilnius",
+    "source": "events",
+    "story": "District 29 · Boat to Gallery 1986",
+    "description": "In Vilnius, District 29 started on a boat and ended at Gallery 1986. From the riverbank you could still see the sky. Inside the club I had to wait for the lights to find a face.",
+    "images": [
+      "vilnius-7118",
+      "district29-069",
+      "vilnius-7939",
+      "06",
+      "vilnius-7685",
+      "vilnius-8169",
+      "vilnius-8504",
+      "08"
+    ],
+    "cover": "vilnius-7939",
+    "breakAfter": 5,
+    "note": "At Gallery 1986, the ceiling drops into darkness. The crowd appears for a second at a time."
   },
   {
     "slug": "soho-in-motion",
@@ -16,17 +115,13 @@
     "source": "people",
     "story": "Soho · In motion",
     "description": "An orange dress moving through Soho. The edit follows it past shopfronts and down to the paving stones, where the hem brushes a pair of platform boots.",
-    "images": ["22", "fresh-1159", "fresh-1179", "23", "21"]
-  },
-  {
-    "slug": "district-29",
-    "title": "District 29",
-    "discipline": "Music & nightlife",
-    "place": "Vilnius",
-    "source": "events",
-    "story": "District 29 · Boat to Gallery 1986",
-    "description": "One summer night in Vilnius, from a boat on the river to the dance floor at Gallery 1986. Red light follows the crowd from one room to the next.",
-    "images": ["vilnius-7939", "vilnius-7118", "district29-069", "vilnius-7685", "vilnius-8169", "vilnius-8504", "08"]
+    "images": [
+      "22",
+      "fresh-1159",
+      "fresh-1179",
+      "23",
+      "21"
+    ]
   },
   {
     "slug": "london-grand-coffee",
@@ -35,17 +130,32 @@
     "place": "London",
     "source": "hospitality",
     "story": "London Grand Coffee",
-    "description": "At the coffee counter in Soho. A hand steadies a cup, a figure passes the window, and the light moves across the pastries.",
-    "images": ["10", "12", "adobe-food-003", "13", "45"]
+    "description": "Six photographs, from a pour at the counter to an affogato. At the window, the street becomes part of the photograph.",
+    "images": [
+      "12",
+      "14",
+      "10",
+      "13",
+      "adobe-food-003",
+      "45"
+    ]
   },
   {
-    "slug": "liv-kirby",
-    "title": "Liv Kirby",
-    "discipline": "Editorial portraiture",
-    "source": "people",
-    "story": "Liv Kirby · Garden editorial",
-    "description": "Liv Kirby in a walled garden, photographed for the June 2026 cover of Elysium Lifestyle. Brick, leaves and garden light frame the pink dress.",
-    "images": ["work-1074", "work-1066", "work-1092", "work-1095", "elysium-cover"]
+    "slug": "ice-hockey",
+    "title": "At the boards",
+    "discipline": "Sport",
+    "source": "sport",
+    "story": "Ice hockey",
+    "description": "At the edge of the rink, the game comes within arm’s reach. From the ice to the bench and finally the changing room, the mood shifts with every frame.",
+    "images": [
+      "77",
+      "78",
+      "46",
+      "81",
+      "82",
+      "79",
+      "83"
+    ]
   },
   {
     "slug": "london-from-above",
@@ -54,8 +164,12 @@
     "place": "London",
     "source": "aerial",
     "story": "City after dark",
-    "description": "From blue hour into night, the streets become lines of light. London’s roofs, courtyards and windows tell a different story from above.",
-    "images": ["drone-024", "drone-056", "drone-038"]
+    "description": "I followed the street lights across London, from the last blue of the evening to the bright windows of a courtyard after dark.",
+    "images": [
+      "drone-024",
+      "drone-056",
+      "drone-038"
+    ]
   },
   {
     "slug": "portugal",
@@ -65,7 +179,11 @@
     "source": "travel",
     "story": "Portugal",
     "description": "Three views from Portugal. A figure stands at the edge of a rock arch, the lighthouse catches the evening sky, and a white chapel sits among the leaves.",
-    "images": ["87", "88", "89"]
+    "images": [
+      "87",
+      "88",
+      "89"
+    ]
   },
   {
     "slug": "object-studies",
@@ -73,8 +191,12 @@
     "discipline": "Still life",
     "source": "products",
     "story": "Object & packaging studies",
-    "description": "A study of surfaces at close range. Reflections, grain and the edge of a label change how an everyday object reads in a photograph.",
-    "images": ["72", "71", "73"]
+    "description": "A close look at the way a strip of light bends around an object. A small change in angle brings the label into view.",
+    "images": [
+      "72",
+      "71",
+      "73"
+    ]
   },
   {
     "slug": "london-streets",
@@ -84,6 +206,11 @@
     "source": "streets",
     "story": "Light & geometry",
     "description": "London on foot. I followed patches of sunlight across pavements and façades, waiting for people and birds to cross the frame.",
-    "images": ["32", "33", "69", "35"]
+    "images": [
+      "32",
+      "33",
+      "69",
+      "35"
+    ]
   }
 ]

@@ -6,6 +6,8 @@ import json
 import shutil
 import tempfile
 import xml.etree.ElementTree as ET
+from viewer import viewer
+from archive import Gallery as ArchiveGallery, build_archive
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
@@ -13,12 +15,16 @@ PUBLIC = ROOT.parent / "public"
 SITE = "https://nikitapiazenko.com"
 ADOBE = "https://npiazenko.myportfolio.com"
 PROJECTS = json.loads((ROOT / "projects.json").read_text())
+BY_SLUG = {p["slug"]: p for p in PROJECTS}
+EDITIONS = json.loads((ROOT / "editions.json").read_text())
 PAGES = {}
 PHOTOS = {}
 CONTACT = "/contact/"
-HOME = "/"
 # Values below describe the visible frame where the legacy label was an editing note.
 ALT = {
+    "24": "A DJ in narrow sunglasses turns into the last light filtering through trees.",
+    "14": "London Grand Coffee’s black shopfront between white columns.",
+    "46": "A player slides across the ice in front of goal.",
     "22": "A woman raises her arms as her orange dress turns on a Soho street.",
     "21": "A woman in an orange dress beneath the Soho street sign.",
     "23": "A woman in sunglasses and an orange dress in the London sunshine.",
@@ -72,6 +78,15 @@ def load_photographs():
             if (gallery, project["story"]) not in cleared:
                 raise ValueError(f'Check publication rights for {project["title"]}')
             for key in project["images"]:
+                if key in EDITIONS:
+                    item = EDITIONS[key]
+                    if item["story"] != project["story"]:
+                        raise ValueError(f"{key} does not belong to this story")
+                    paths = [f"/editions/{key}-{width}.webp" for width in item["sizes"]]
+                    sizes = ", ".join(f"{path} {width}w" for path, width in zip(paths, item["sizes"]))
+                    PHOTOS[key] = dict(src=paths[0], full=paths[-1], sizes=sizes, width=item["width"],
+                                       height=item["height"], alt=item["alt"])
+                    continue
                 item = parser.images[key]
                 if item["story"] != project["story"]:
                     raise ValueError(f'Image {key} belongs to {item["story"]}')
@@ -97,6 +112,8 @@ def arrow():
 
 def navlink(path, text, current):
     active = ' aria-current="page"' if path == current else ""
+    if path == "/work/" and current.startswith(("/work/", "/archive/")) and path != current:
+        active = ' aria-current="true"'
     return f'<a href="{path}"{active}>{text}</a>'
 
 
@@ -106,7 +123,7 @@ def page(path, title, description, body, image=None, kind="WebPage", image_urls=
     if not path.startswith("/") or not path.endswith("/"):
         raise ValueError(f"Page path must start and end with /: {path}")
     PAGES[path] = image_urls or []
-    image = image or PHOTOS["77"]["full"]
+    image = image or PHOTOS["work-0906"]["full"]
     full_image = image if image.startswith("https://") else SITE + image
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": kind, "@id": SITE + path + "#page", "url": SITE + path,
@@ -115,7 +132,11 @@ def page(path, title, description, body, image=None, kind="WebPage", image_urls=
         {"@type": "Person", "@id": SITE + "/about/#nikita", "name": "Nikita Piazenko",
          "url": SITE + "/about/", "sameAs": ["https://www.instagram.com/piazenko_nikita/", ADOBE + "/"]}]}
     nav = "".join(navlink(link, label, path) for link, label in
-                  [("/work/", "Work"), ("/about/", "About"), ("/services/", "Commissions"), (CONTACT, "Contact")])
+                  [("/work/", "Work"), ("/film/", "Films"), ("/about/", "About"), ("/services/", "Commissions")])
+    body_class = "home" if path == "/" else "inside"
+    main_class = "" if path == "/" else "frame"
+    if path == "/about/":
+        schema["@graph"][0]["mainEntity"] = {"@id": SITE + "/about/#nikita"}
     output = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(description)}"><link rel="canonical" href="{SITE}{path}">
@@ -125,9 +146,11 @@ def page(path, title, description, body, image=None, kind="WebPage", image_urls=
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f8f6f1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/instrument-serif.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/site.css"><script type="application/ld+json">{json.dumps(schema, ensure_ascii=False).replace("<", "&lt;")}</script></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="site-header frame">
-<a href="/" class="signature" aria-label="np. — Nikita Piazenko, home">n<span>p</span>.</a><nav aria-label="Main navigation">{nav}</nav></header>
-<main id="main" class="frame">{body}</main>
+<body class="{body_class}"><a class="skip" href="#main">Skip to content</a><header class="site-header frame">
+<a href="/" class="signature" aria-label="np. — Nikita Piazenko, home">n<span>p</span>.</a><nav id="navigation" aria-label="Main navigation">{nav}</nav>
+<div class="header-end"><a href="/contact/">Get in touch {arrow()}</a><button type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button></div>
+</header><script src="/nav.js" defer></script>
+<main id="main" class="{main_class}">{body}</main>
 <footer class="frame footer"><a class="footer-name" href="/">Nikita Piazenko</a>
 <div class="footer-links"><a href="/out/instagram">Instagram {arrow()}</a><a href="/contact/">Contact {arrow()}</a></div>
 <p class="fine">Commercial enquiries handled by <a href="https://askfortask.co.uk/">ASK FOR TASK LTD</a>.</p></footer></body></html>"""
@@ -140,14 +163,18 @@ def project_url(project):
     return f'/work/{project["slug"]}/'
 
 
-def caption(project):
-    detail = project["discipline"] + (" · " + project["place"] if project.get("place") else "")
-    return f'<span class="caption"><strong>{escape(project["title"])}</strong><span>{escape(detail)}</span></span>'
+def cover_key(project):
+    return project.get("cover", project["images"][0])
 
 
 def project_link(project, sizes, priority=False):
+    detail = project.get("credit", project["discipline"])
+    if project.get("place"):
+        detail += " · " + project["place"]
     return (f'<a class="plate" href="{project_url(project)}">'
-            f'{photo(project["images"][0], sizes, priority)}{caption(project)}</a>')
+            f'{photo(cover_key(project), sizes, priority)}'
+            f'<span class="caption"><strong>{escape(project["title"])} {arrow()}</strong>'
+            f'<span>{escape(detail)}</span></span></a>')
 
 
 def link_row(href, title, label):
@@ -160,86 +187,190 @@ def contact_link(label="Enquire about a project", reference=None):
 
 
 def work_index():
-    cards = "".join(project_link(p, "(max-width: 680px) 90vw, 45vw", i == 0) for i, p in enumerate(PROJECTS))
-    film = f'<section class="film"><h2>Moving image</h2>{link_row(ADOBE+"/v","Covent Garden","Short film · Watch on Adobe Portfolio")}{link_row(ADOBE+"/music-video","Music video","Two films · Watch on Adobe Portfolio")}</section>'
-    page("/work/", "Selected work — Nikita Piazenko", "Selected photography and films by Nikita Piazenko, from fashion in Soho to music in Vilnius and the streets of London.",
+    cards = "".join(project_link(p, "(max-width: 700px) 92vw, 46vw", i < 2)
+                    for i, p in enumerate(PROJECTS))
+    page("/work/", "Selected photography — Nikita Piazenko",
+         "Photo stories by Nikita Piazenko, from an Elysium Lifestyle cover shoot to London hospitality, Vilnius nightlife and the Greek coast.",
          f'<div class="page-head" id="selected-work"><h1>Selected work</h1><a class="quiet-link" href="/archive/">Full archive {arrow()}</a></div>'
-         f'<div class="projects-grid">{cards}</div>{film}', kind="CollectionPage")
+         f'<div class="projects-grid">{cards}</div><div class="end-project">{link_row("/film/", "Moving image", "Watch three films")}</div>',
+         kind="CollectionPage", image_urls=[PHOTOS[cover_key(p)]["full"] for p in PROJECTS])
+
+
+def films():
+    movies = [
+        ("covent-garden", "Covent Garden", "21 sec", "BJM2IaFZxn8", "/v"),
+        ("music-1", "Music video I", "43 sec", "JGKKUmhwGca", "/music-video"),
+        ("music-2", "Music video II", "1 min 32 sec", "4_2tI5-5GWN", "/music-video"),
+    ]
+    screen = []
+    for slug, title, duration, player, path in movies:
+        src = f"https://www-ccv.adobe.io/v1/player/ccv/{player}/embed?bgcolor=%23191919&amp;lazyLoading=true&amp;api_key=BehancePro2View"
+        screen.append(f'<section class="film-piece" id="{slug}"><div><h2>{title} <small>{duration}</small></h2>'
+                      f'<a href="{ADOBE}{path}">Open on Adobe Portfolio {arrow()}</a></div>'
+                      f'<iframe src="{src}" title="{title} by Nikita Piazenko" loading="lazy" allowfullscreen></iframe></section>')
+    page("/film/", "Films by Nikita Piazenko — London & music videos",
+         "Watch Covent Garden, a short film set in London, and two music videos from Nikita Piazenko’s moving image portfolio.",
+         '<div class="page-head"><h1>Films</h1>' + contact_link("Discuss a film") + '</div>'
+         + ''.join(screen), image=PHOTOS["drone-024"]["full"], kind="CollectionPage")
+
+
+def opening():
+    # The mobile covers are alternate frames from each shoot, chosen for a tall screen.
+    slides = [
+        ("open-air", "work-0906", "24"),
+        ("see-greece", "greece-ferry", "greece-white-wall"),
+        ("district-29", "district29-069", "vilnius-7939"),
+        ("ice-hockey", "77", "83"),
+    ]
+    panels = []
+    for i, (slug, wide, tall) in enumerate(slides):
+        project = BY_SLUG[slug]
+        portrait = PHOTOS[tall]
+        picture = (f'<picture><source media="(max-aspect-ratio: 4/5)" srcset="{portrait["sizes"]}" sizes="max(100vw, {round(int(portrait["width"])/int(portrait["height"])*94)}svh)">'
+                   + photo(wide, "max(100vw, 141svh)", i == 0) + '</picture>')
+        link = (f'<a class="opening-image" data-title="{escape(project["title"])}" href="{project_url(project)}" '
+                f'aria-label="View {project["title"]} story">{picture}</a>')
+        panels.append(link if i == 0 else f'<template>{link}</template>')
+    first = BY_SLUG[slides[0][0]]
+    return (f'<section class="opening" aria-label="Featured photography">'
+            f'<div class="opening-images">{"".join(panels)}</div>'
+            '<div class="opening-bottom frame"><div class="identity"><h1>Nikita Piazenko</h1>'
+            '<p>Photographer · Filmmaker · Creative <span>London &amp; on location</span></p></div>'
+            '<div class="story-switch"><div class="slide-controls" hidden>'
+            '<button type="button" data-back aria-label="Previous story">←</button>'
+            f'<span data-position>01 / {len(slides):02}</span>'
+            '<button type="button" data-forward aria-label="Next story">→</button></div>'
+            f'<a href="{project_url(first)}" data-story aria-live="polite">{first["title"]} {arrow()}</a></div></div></section>'
+            '<script defer src="/opening.js"></script>')
 
 
 def home():
-    editorial = next(p for p in PROJECTS if p["slug"] == "liv-kirby")
-    selected = [p for p in PROJECTS if p["slug"] in ("ice-hockey", "soho-in-motion", "district-29", "london-grand-coffee")]
-    cards = "".join(project_link(p, "(max-width: 680px) 92vw, 45vw") for p in selected)
-    portrait, cover = "work-1074", "elysium-cover"
-    feature = (f'<article class="cover-story"><a class="cover-portrait" href="{project_url(editorial)}" aria-label="View the Liv Kirby editorial">'
-               + photo(portrait, "(max-width: 680px) 92vw, 49vw", True) + '</a>'
-               '<div class="cover-copy"><div><p class="issue">Elysium Lifestyle · June 2026</p>'
-               '<h2>Liv Kirby</h2><p class="cover-sub">The garden portraits behind the cover.</p></div>'
-               f'<a class="cover-print" href="{project_url(editorial)}" aria-label="Explore the Elysium Lifestyle cover shoot">'
-               + photo(cover, "(max-width: 680px) 23vw, 13vw") + '</a>'
-               f'<a class="text-link" href="{project_url(editorial)}">View the editorial {arrow()}</a></div></article>')
-    page("/", "Nikita Piazenko — Photographer, Filmmaker & Creative", "Photography, film and visual storytelling by Nikita Piazenko. Explore editorial portraits, music, sport and hospitality, or get in touch about a commission.",
-         '<div class="masthead"><h1>Nikita Piazenko</h1><div class="byline"><p>Photographer · Filmmaker · Creative</p>'
-         '<a class="text-link" href="/contact/">Enquire about a project '+arrow()+'</a></div></div>' + feature
-         + '<section class="selected" id="selected-work"><div class="section-title"><h2>Selected work</h2><a class="quiet-link" href="/work/">All projects '+arrow()+'</a></div>'
+    chosen = ["see-greece", "the-botree", "district-29", "london-grand-coffee"]
+    cards = "".join(project_link(BY_SLUG[slug], "(max-width: 700px) 92vw, 46vw") for slug in chosen)
+    feature = ('<section class="published"><div class="published-text"><p class="eyeline">Elysium Lifestyle · June 2026</p>'
+               '<h2>Liv Kirby</h2><p>A cover shoot in a walled garden.</p>'
+               f'<a class="text-link" href="/work/liv-kirby/">View the story {arrow()}</a></div>'
+               '<a class="published-main" href="/work/liv-kirby/">' + photo("liv-kirby-roses", "(max-width: 700px) 78vw, 39vw") + '</a>'
+               '<a class="published-print" href="/work/liv-kirby/#photo=elysium-cover">' + photo("elysium-cover", "(max-width: 700px) 36vw, 18vw") + '</a></section>')
+    page("/", "Nikita Piazenko — Photographer & Filmmaker in London",
+         "Explore Nikita Piazenko’s photography and film. Editorial portraits, music, live events, hospitality and personal work in London and on location.",
+         opening() + '<div class="frame">' + feature
+         + '<section id="selected-work"><div class="section-title"><h2>Selected stories</h2><a class="quiet-link" href="/work/">All work '+arrow()+'</a></div>'
          + f'<div class="projects-grid">{cards}</div></section>'
-         + f'<section class="film"><h2>Moving image</h2>{link_row(ADOBE+"/v","Covent Garden","Watch the short film")}</section>',
-         image=PHOTOS[portrait]["full"], image_urls=[PHOTOS[k]["full"] for k in [portrait, cover] + [p["images"][0] for p in selected]])
+         + '<section class="home-note"><div><h2>Behind the camera</h2>'
+         + '<a href="/work/open-air/#photo=work-0927">' + photo("work-0927", "(max-width: 700px) 55vw, 25vw") + '</a></div>'
+         + '<div><p>I’m Nikita. When I photograph a show, I want to remember what it felt like to be in the crowd. Sometimes that means turning my back to the stage.</p>'
+         + f'<a href="/about/">About me {arrow()}</a></div></section>'
+         + '<div class="home-end">' + link_row("/services/", "Commissions", "Plan a shoot") + link_row("/film/", "Films", "Watch the work") + '</div></div>',
+         image_urls=[PHOTOS[k]["full"] for k in ["work-0906", "24", "liv-kirby-roses", "elysium-cover"] + [cover_key(BY_SLUG[s]) for s in chosen]])
 
+
+def story_frame(key, full=False):
+    p = PHOTOS[key]
+    size = "84vw" if full else "(max-width: 700px) 92vw, 45vw"
+    return (f'<a href="{p["full"]}" class="gallery-item" data-frame="{key}" aria-label="View full photograph. {escape(p["alt"])}">'
+            + photo(key, size, full) + "</a>")
+
+
+def see_greece_book():
+    # Selected contiguous spreads from the print layout. Never serve the source PDFs.
+    descriptions = {
+        "cover": "See Greece book jacket. A black cat on the back, a man facing the harbour on the front.",
+        "leaf-06": "A blue shelter at the edge of a road.",
+        "leaf-07": "An unpaved road leads towards the sea.",
+        "leaf-08": "Houses on the green hills above an inlet.",
+        "leaf-09": "A bend in the road overlooking the coast.",
+        "leaf-10": "A single parasol and a boat. We had a long road ahead, but the first swim in Greece can’t wait. A small beach on the way, and nobody there but us.",
+        "leaf-11": "Two photographs of the seafront, a palm and empty sunbeds.",
+        "leaf-12": "Two views of a road at night, lit by street lamps and approaching headlights.",
+        "leaf-13": "Two mountain silhouettes at dusk, one with an empty bench in the foreground.",
+    }
+
+    def leaf(key):
+        path = "/editions/see-greece-" + key
+        size = "88vw" if key == "cover" else "44vw"
+        height = 626 if key == "cover" else 1234
+        return (f'<a href="{path}-1440.webp" data-frame="book-{key}">'
+                f'<img src="{path}-640.webp" srcset="{path}-640.webp 640w, {path}-1440.webp 1440w" sizes="{size}" '
+                f'width="1440" height="{height}" alt="{escape(descriptions[key])}" loading="lazy"></a>')
+
+    spreads = ['<div class="spread" data-label="Cover">' + leaf("cover") + '</div>']
+    for number in [6, 8, 10, 12]:
+        spreads.append(f'<div class="spread" data-label="Pages {number}–{number+1}">'
+                       + leaf(f"leaf-{number:02}") + leaf(f"leaf-{number+1:02}") + '</div>')
+    return ('<section id="book" class="book" data-gallery aria-labelledby="book-heading">'
+            '<div class="section-title"><h2 id="book-heading">Inside the book</h2>'
+            '<div class="book-turn" hidden><button type="button" aria-label="Previous spread">←</button>'
+            '<span aria-live="polite">Cover</span><button type="button" aria-label="Next spread">→</button></div></div>'
+            '<div class="book-spreads" tabindex="0" role="group" aria-label="See Greece, cover and selected spreads">'
+            + "".join(spreads) + '</div></section><script src="/book.js" defer></script>')
 
 
 def projects():
+    archive = {}
+    for source in {p["source"] for p in PROJECTS}:
+        gallery = ArchiveGallery()
+        gallery.feed((PUBLIC / "portfolio" / source / "index.html").read_text())
+        for story in gallery.stories:
+            archive[source, story["title"]] = story
     for index, project in enumerate(PROJECTS):
         images = project["images"]
-        gallery = []
-        for i, key in enumerate(images):
-            p = PHOTOS[key]
-            orientation = "portrait" if int(p["height"]) > int(p["width"]) else "landscape"
-            css = f'gallery-item {orientation}' + (' lead' if i == 0 else '')
-            gallery.append(f'<a href="{p["full"]}" class="{css}" data-view aria-label="View full photograph. {escape(p["alt"])}">'
-                           + photo(key, "(max-width: 680px) 92vw, " + ("82vw" if i == 0 else "45vw"), i == 0) + "</a>")
+        title = escape(project["title"])
+        description = escape(project["description"])
         category = project["discipline"] + (" · " + project["place"] if project.get("place") else "")
-        next_project = PROJECTS[(index + 1) % len(PROJECTS)]
-        body = (f'<div class="project-head"><a class="crumb" href="/work/">← Selected work</a><h1>{project["title"]}</h1>'
-                f'<div class="project-intro"><p>{project["description"]}</p><div class="credit">{category}<br>Photography by Nikita Piazenko</div></div></div>'
-                f'<div class="gallery">{"".join(gallery)}</div>'
-                f'<div class="end-project">{contact_link("Enquire about a similar shoot", project["slug"])}{link_row(project_url(next_project),next_project["title"],"Next project")}</div>'
-                '<dialog class="viewer" aria-label="Photograph viewer"><div class="viewer-bar"><span aria-live="polite" data-count></span>'
-                '<button type="button" data-close>Close <span aria-hidden="true">×</span></button></div><img data-frame alt="">'
-                '<div class="viewer-controls"><button type="button" data-prev>← Previous</button><button type="button" data-next>Next →</button></div></dialog>'
-                '<script src="/gallery.js" defer></script>')
-        page(project_url(project), project["title"]+" — "+project["discipline"]+" photography | Nikita Piazenko",
-             project["description"], body, PHOTOS[images[0]]["full"], "CollectionPage", [PHOTOS[key]["full"] for key in images])
+        credit = f'<p>{escape(project["credit"])}</p>' if project.get("credit") else ""
+        book = see_greece_book() if project["slug"] == "see-greece" else ""
+        if book:
+            credit += '<a class="book-link" href="#book">Look inside the book ↓</a>'
+        following = PROJECTS[(index + 1) % len(PROJECTS)]
+        body = (f'<article class="story" data-gallery><header class="story-intro">'
+                f'<div><a class="crumb" href="/work/">← Selected work</a><h1>{title}</h1>'
+                f'<p class="story-copy">{description}</p><div class="credit">{escape(category)}{credit}'
+                f'<p>Photography by Nikita Piazenko</p></div></div>{story_frame(images[0], True)}</header>')
+        for i in range(1, len(images), 2):
+            if i == project.get("breakAfter"):
+                body += f'<p class="story-note">{escape(project["note"])}</p>'
+            pair = images[i:i+2]
+            body += '<div class="story-pair">' + "".join(story_frame(key) for key in pair) + '</div>'
+        collection = archive[project["source"], project["story"]]
+        archive_link = ""
+        if len(collection["photos"]) > len(images):
+            archive_url = f'/archive/{project["source"]}/#{collection["id"]}'
+            archive_link = f'<a href="{archive_url}">View all {len(collection["photos"])} photographs {arrow()}</a>'
+        body += ('</article>' + book + viewer() + '<div class="end-project"><div class="story-links">'
+                 + contact_link("Enquire about a similar shoot", project["slug"]) + archive_link + '</div>'
+                 + link_row(project_url(following), following["title"], "Next story") + '</div>')
+        page(project_url(project), project["title"]+" — "+project["discipline"]+" | Nikita Piazenko",
+             project["description"], body, PHOTOS[cover_key(project)]["full"], "CollectionPage", [PHOTOS[key]["full"] for key in images])
 
 
 def about():
-    for ext in ["avif", "jpg"]:
-        shutil.copy2(PUBLIC / f"assets/founder/nikita-piazenko.{ext}", DIST / "photos")
-    body = ('<div class="page-head"><h1>About</h1></div><div class="about-grid"><picture>'
-            '<source type="image/avif" srcset="/photos/nikita-piazenko.avif"><img src="/photos/nikita-piazenko.jpg" width="697" height="952" alt="Nikita Piazenko holding his camera" fetchpriority="high"></picture>'
-            '<div class="about-text"><h2>I’m Nikita.</h2><p>I photograph people, places and the things that happen between them. My work takes me from London streets and restaurant counters to dance floors in Vilnius.</p>'
-            '<p>On a portrait shoot, I’ll give direction when it helps. At a live event, I’m usually watching for the moment just before someone notices the camera.</p>'
-            '<p>I also work in moving image. You can see my <a href="https://npiazenko.myportfolio.com/v">Covent Garden short film</a> and my editorial work with <a href="https://mysohotimes.co.uk/nikita-piazenko/">My Soho Times</a>.</p>'
-            +contact_link("Get in touch")+'</div></div>')
-    page("/about/", "About Nikita Piazenko — Photographer & Filmmaker", "Meet Nikita Piazenko, a photographer and filmmaker working across portraiture, live events, hospitality and editorial stories.", body, "/photos/nikita-piazenko.jpg", "ProfilePage")
+    body = ('<div class="about-grid"><picture>'
+            '<img src="/editions/nikita-london-960.webp" srcset="/editions/nikita-london-560.webp 560w, /editions/nikita-london-960.webp 960w, /editions/nikita-london-1397.webp 1397w" sizes="(max-width: 700px) 90vw, 38vw" width="1397" height="2100" alt="Nikita Piazenko on a London rooftop at dusk" fetchpriority="high"></picture>'
+            '<div class="about-text"><h1>I’m Nikita.</h1><p>I’m from Lithuania. My first camera was a gift when I moved to Italy. I taught myself to use it. Today I’m based in London and travel for shoots.</p>'
+            '<p>My favourite part of a portrait sitting is often the moment between poses. Someone looks away, laughs or gets lost in thought. That’s when I keep the camera up.</p>'
+            '<p>I photograph events and editorial stories for <a href="https://mysohotimes.co.uk/nikita-piazenko/">My Soho Times</a>. My work also includes <a href="/work/liv-kirby/">a cover for Elysium Lifestyle</a> and <a href="/work/see-greece/">a book of photographs from Greece</a>.</p>'
+            + contact_link("Get in touch")+'</div></div>')
+    page("/about/", "About Nikita Piazenko — Photographer & Filmmaker", "Meet Nikita Piazenko, a Lithuanian photographer and filmmaker based in London, working across portraiture, live events, hospitality and editorial stories.", body, "/editions/nikita-london-1397.webp", "ProfilePage")
 
 
 def services():
     rows = [
         ("Portraits & editorial", "Portrait sittings, fashion stories and publication-ready edits.", "liv-kirby"),
-        ("Events & music", "Event coverage from the first arrivals to the last track, including performances and the people around them.", "district-29"),
+        ("Events & music", "From a room full of guests to a festival stage. Tell me the running order and the people you need in the edit.", "open-air"),
         ("Hospitality & commercial", "Food, interiors, products and people at work, photographed for menus, campaigns and websites.", "london-grand-coffee"),
-        ("Film & aerial", "Moving image, aerial photography and video. Flight planning starts with access, airspace and weather at your location.", "london-from-above")]
-    by_slug = {p["slug"]: p for p in PROJECTS}
+        ("Film & aerial", "Short films, music videos and aerial photography. I plan each flight around access, airspace and weather at your location.", "london-from-above")]
     table = ""
     for title, text, slug in rows:
-        project = by_slug[slug]
+        project = BY_SLUG[slug]
+        film_link = f'<a href="/film/">Watch films {arrow()}</a>' if slug == "london-from-above" else ""
         table += (f'<article class="commission"><a href="{project_url(project)}" aria-label="View {escape(project["title"])}">'
-                  + photo(project["images"][0], "(max-width: 680px) 88vw, 32vw") + '</a>'
+                  + photo(project["images"][0], "(max-width: 700px) 88vw, 32vw") + '</a>'
                   f'<div><h2>{title}</h2><p>{text}</p><div class="commission-links">'
                   f'<a href="{project_url(project)}">{escape(project["title"])} {arrow()}</a>'
-                  + contact_link("Discuss a commission", slug) + '</div></div></article>')
+                  + film_link + contact_link("Discuss a commission", slug) + '</div></div></article>')
+    table += ('<figure class="testimonial"><blockquote>“Everything went very smoothly; Nikita sent us all the footage very quickly, and the quality was excellent.”</blockquote>'
+              '<figcaption>Kirill · Music event <a href="https://askfortask.co.uk/photography/#photo-review-title:~:text=Nikita%20is%20a%20very%20good%20photographer">Read the full review ↗</a></figcaption></figure>')
     page("/services/", "Photography & film commissions — Nikita Piazenko", "Commission Nikita for portrait, event, hospitality, brand and aerial photography or moving image in London and on location.",
          '<div class="page-head"><h1>Commissions</h1></div><p class="standfirst">Tell me what you’re making, where it will be seen and when you need it.</p>'
          + table + '<div class="service-end"><p>I’ll come back with availability and a quote covering the shoot, edit, delivery and agreed use.</p>'+contact_link()+'</div>')
@@ -247,10 +378,16 @@ def services():
 
 def contact():
     fragment = (ROOT / "contact-form.html").read_text()
-    options = "".join(f'<option value="{p["slug"]}">{escape(p["title"])}</option>' for p in PROJECTS)
+    options = "".join(f'<option value="{p["slug"]}" data-cover="{PHOTOS[cover_key(p)]["src"]}">{escape(p["title"])}</option>' for p in PROJECTS)
     fragment = fragment.replace("<!-- project options -->", options)
+    image = PHOTOS["work-0906"]["src"]
+    body = ('<div class="contact-layout"><div class="contact-intro"><h1>Get in touch</h1>'
+            '<p>Tell me what you have in mind. I’ll reply with availability and the details I need for a quote.</p>'
+            '<a class="enquiry-email" href="mailto:hello@nikitapiazenko.com">hello@nikitapiazenko.com</a>'
+            f'<a class="contact-example" href="/work/open-air/"><img src="{image}" alt=""><span>Open air</span> {arrow()}</a>'
+            '</div>' + fragment + '</div>')
     page(CONTACT, "Contact Nikita Piazenko — Photography & film enquiries", "Get in touch with Nikita Piazenko about photography, moving image or a creative commission in London and on location.",
-         '<div class="page-head"><h1>Get in touch</h1></div><p class="standfirst">Have a shoot in mind? Tell me a little about it.</p>'+fragment, kind="ContactPage")
+         body, kind="ContactPage")
     for filename in ["contact.css", "contact.js"]:
         shutil.copy2(ROOT / filename, DIST / filename)
 
@@ -285,15 +422,18 @@ def sitemap():
 
 def render():
     (DIST / "photos").mkdir(parents=True, exist_ok=True)
+    # Keep earlier public portrait URLs available to sites linking to the first edition.
+    for ext in ["avif", "jpg"]:
+        shutil.copy2(PUBLIC / f"assets/founder/nikita-piazenko.{ext}", DIST / "photos")
     shutil.copytree(ROOT / "static", DIST, dirs_exist_ok=True)
     load_photographs()
     home()
     work_index()
     projects()
     about()
+    films()
     services()
     contact()
-    from archive import build_archive
     build_archive(DIST, page)
     not_found()
     sitemap()

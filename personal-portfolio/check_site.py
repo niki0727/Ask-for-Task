@@ -2,7 +2,7 @@
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
@@ -23,6 +23,7 @@ def check():
     tree = ET.parse(DIST / "sitemap.xml")
     urls = {e.text for e in tree.findall("{*}url/{*}loc")}
     pages = {}
+    editions = set()
     links = []
     for path in sorted(DIST.rglob("index.html")):
         route = "/" + path.relative_to(DIST).as_posix().removesuffix("index.html")
@@ -34,7 +35,14 @@ def check():
         assert [a["href"] for t, a in doc.tags if t == "link" and a.get("rel") == "canonical"] == [SITE + route], route
         ids = Counter(a["id"] for _, a in doc.tags if "id" in a)
         assert max(ids.values()) == 1, (route, ids)
+        keys = [a["data-frame"] for _, a in doc.tags if "data-frame" in a]
+        assert len(keys) == len(set(keys)), f"Ambiguous shared photograph on {route}"
+        assert len([a for t, a in doc.tags if t == "dialog"]) == int(bool(keys)), route
         for tag, attrs in doc.tags:
+            if tag == "meta" and attrs.get("property") == "og:image":
+                links.append((route, attrs["content"]))
+            if attrs.get("data-cover"):
+                links.append((route, attrs["data-cover"]))
             if tag == "img":
                 assert "alt" in attrs, (route, attrs)
             for attr in ("href", "src", "action"):
@@ -50,11 +58,23 @@ def check():
             assert (ROOT.parent / "public" / url.path.lstrip("/")).is_file(), raw
         if url.hostname != "nikitapiazenko.com":
             continue
+        if url.path.startswith("/editions/"):
+            editions.add(url.path)
+        if url.path == "/contact/" and "reference" in parse_qs(url.query):
+            reference = parse_qs(url.query)["reference"][0]
+            assert "/work/" + reference + "/" in pages, (route, raw)
+            assert any(a.get("value") == reference for t, a in pages[url.path].tags if t == "option"), raw
         if url.path in pages:
-            if url.fragment:
+            if url.fragment.startswith("photo="):
+                assert any(a.get("data-frame") == url.fragment[6:] for _, a in pages[url.path].tags), (route, raw)
+            elif url.fragment:
                 assert any(a.get("id") == url.fragment for _, a in pages[url.path].tags), (route, raw)
         elif url.path not in ("/out/instagram", "/api/enquiry"):
             assert (DIST / url.path.lstrip("/")).is_file(), (route, raw)
+    # No unused exports, original files or proof documents in the release.
+    bundled = {"/" + f.relative_to(DIST).as_posix() for f in (DIST / "editions").rglob("*") if f.is_file()}
+    assert editions == bundled, editions ^ bundled
+    assert all(f.endswith(".webp") for f in bundled), bundled
     print(f"{len(pages)} pages, {len(links)} link and asset references checked.")
 
 
