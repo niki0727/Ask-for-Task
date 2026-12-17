@@ -1,15 +1,18 @@
 <link rel="stylesheet" href="/contact.css">
 <form class="enquiry-form" id="enquiry-form" method="post" action="/api/enquiry">
-  <label class="reference-field" hidden>Portfolio reference<select name="reference"><option value="">No reference</option><!-- project options --></select></label>
+  <div class="reference-row">
+    <a hidden class="contact-example"><img alt="" width="44" height="52"></a>
+    <label class="reference-field">Reference project (optional)<select name="reference"><option value="">No reference</option><!-- project options --></select></label>
+  </div>
   <div class="enquiry-pair">
     <label>Your name<input name="name" autocomplete="name" maxlength="160" required></label>
     <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
   </div>
-  <label>What would you like to make?<textarea name="message" rows="5" maxlength="3400" required></textarea></label>
-  <details><summary>Add project details, dates or budget</summary>
+  <label>Tell me about the shoot<textarea name="message" placeholder="What are you planning, when and where?" rows="3" maxlength="3400" required></textarea></label>
+  <details><summary>Add dates, location or budget</summary>
   <div class="enquiry-pair">
-    <label>Company or project <small>(optional)</small><input name="company" autocomplete="organization" maxlength="160"></label>
-    <label>Project type <small>(optional)</small><select name="type">
+    <label>Company or project<input name="company" autocomplete="organization" maxlength="160"></label>
+    <label>Project type<select name="type">
       <option value="">Select a type</option><option>Portrait or editorial</option><option>Music or event</option><option>Hospitality or brand</option><option>Aerial photography or film</option><option>Other creative project</option>
     </select></label>
   </div>
@@ -22,6 +25,11 @@
   <label class="enquiry-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
   <label class="enquiry-consent"><input name="consent" type="checkbox" required value="yes"><span>I agree that ASK FOR TASK LTD may use these details to reply to my enquiry. <a href="https://askfortask.co.uk/privacy/">Privacy policy</a></span></label>
   <button type="submit">Send enquiry</button>
-  <p class="enquiry-status" role="status" aria-live="polite"></p>
+  <p class="enquiry-status" tabindex="-1" role="status" aria-live="polite"></p>
 </form>
+<section class="enquiry-receipt" tabindex="-1" aria-labelledby="receipt-title" hidden>
+  <p data-result></p>
+  <p data-follow-up></p>
+  <a href="/work/">Back to the photographs ↗</a>
+</section>
 <script defer src="/contact.js"></script>

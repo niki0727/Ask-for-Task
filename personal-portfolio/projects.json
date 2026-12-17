@@ -5,7 +5,7 @@
     "discipline": "Fashion & events",
     "source": "events",
     "story": "FashionTV",
-    "description": "A portrait in pink feathers opens the evening at FashionTV. Across the room the same red light falls on the ice sculpture, the velvet seats and the DJ’s hands.",
+    "description": "Pink feathers and an ice sculpture under the red lights at FashionTV.",
     "images": [
       "work-0850",
       "fashion-venue-red",
@@ -19,12 +19,41 @@
     ]
   },
   {
+    "slug": "london-after-dusk",
+    "title": "After dusk",
+    "discipline": "Street",
+    "place": "London",
+    "source": "streets",
+    "story": "London · After dusk",
+    "description": "London by the light of windows and street lamps.",
+    "images": [
+      "remainder-0724",
+      "remainder-0711",
+      "remainder-0723"
+    ]
+  },
+  {
+    "slug": "london-streets",
+    "title": "Light & geometry",
+    "discipline": "Street",
+    "place": "London",
+    "source": "streets",
+    "story": "Light & geometry",
+    "description": "I followed patches of sunlight across the pavement and waited for someone to walk through.",
+    "images": [
+      "32",
+      "33",
+      "69",
+      "35"
+    ]
+  },
+  {
     "slug": "curonian-lagoon",
     "title": "Curonian Lagoon",
     "discipline": "Portraits",
     "source": "people",
     "story": "Curonian Lagoon · Portrait study",
-    "description": "The first portrait catches him looking back over his shoulder. In the last, he’s a small figure among the reeds at the water’s edge.",
+    "description": "A portrait session among the reeds on the shore of the Curonian Lagoon.",
     "images": [
       "adobe-portraits-017",
       "adobe-portraits-014",
@@ -38,7 +67,7 @@
     "discipline": "Food & hospitality",
     "source": "hospitality",
     "story": "Mare Fabris Osteria",
-    "description": "Lunch outside Mare Fabris. The green door behind the table brings out the red in the cherry tomatoes, the salmon and the wine.",
+    "description": "Lunch outside the osteria, photographed by the green door.",
     "images": [
       "adobe-food-029",
       "adobe-food-026",
@@ -55,7 +84,7 @@
     "discipline": "Editorial portraiture",
     "source": "people",
     "story": "Liv Kirby · Garden editorial",
-    "description": "For the June cover of Elysium Lifestyle, I photographed Liv Kirby in a walled garden. The pink of her dress turned up again in the roses.",
+    "description": "I photographed Liv Kirby in a walled garden for the June cover of Elysium Lifestyle.",
     "images": [
       "liv-kirby-roses",
       "work-1066",
@@ -66,9 +95,7 @@
       "work-1092",
       "elysium-cover"
     ],
-    "credit": "Elysium Lifestyle · June 2026",
-    "breakAfter": 3,
-    "note": "I wanted the garden to have a part in the sitting. At the chessboard I stepped back. By the roses, I let the flowers come between us."
+    "credit": "Elysium Lifestyle · June 2026"
   },
   {
     "slug": "aqua-nueva",
@@ -76,7 +103,7 @@
     "discipline": "Music & events",
     "source": "events",
     "story": "Aqua Nueva",
-    "description": "An afternoon on the terrace, through to the last few hours of the night. I photographed the DJ in daylight and turned the camera back on the crowd after dark.",
+    "description": "I photographed the DJ in daylight and turned the camera back on the crowd after dark.",
     "images": [
       "aqua-daylight",
       "aqua-013",
@@ -95,7 +122,7 @@
     "discipline": "Sport",
     "source": "sport",
     "story": "Basketball",
-    "description": "A jump shot, a follow-through and the pause by the fence between plays. The brickwork behind the court gives away just how high the players get.",
+    "description": "A few games on a court between a brick wall and a wire fence.",
     "images": [
       "84",
       "sports-0024",
@@ -112,7 +139,7 @@
     "discipline": "Personal project",
     "source": "travel",
     "story": "Greece · Coast to evening",
-    "description": "Nine photographs from my book, See Greece. This selection starts at the harbour, takes a detour past a parked car and a bus shelter, then finds its way back to the sea.",
+    "description": "Nine photographs from my book, See Greece. The blue bus shelter is on the road to the coast.",
     "images": [
       "greece-greek-harbour",
       "greece-roadside",
@@ -125,8 +152,6 @@
       "greece-ferry"
     ],
     "credit": "Photobook",
-    "note": "Blue keeps turning up. First on the roadside, then across the whole frame. By the time the ferry leaves, there’s barely any colour left.",
-    "breakAfter": 3,
     "cover": "greece-swimmer"
   },
   {
@@ -135,7 +160,7 @@
     "discipline": "Interiors",
     "source": "hospitality",
     "story": "CE LA VI · Interiors",
-    "description": "Sunlight reaches across an empty table. Through the shelves of wine bottles, you can still make out the skyline.",
+    "description": "The view through the wine shelves before the tables fill up.",
     "images": [
       "63",
       "celavi-drive-006",
@@ -150,7 +175,7 @@
     "place": "London",
     "source": "people",
     "story": "Soho · In motion",
-    "description": "An orange dress moving through Soho. The edit follows it past shopfronts and down to the paving stones, where the hem brushes a pair of platform boots.",
+    "description": "A walk through Soho in an orange dress and platform boots.",
     "images": [
       "22",
       "fresh-1159",
@@ -165,7 +190,7 @@
     "discipline": "Events & hospitality",
     "source": "events",
     "story": "My Soho Times · The BoTree",
-    "description": "An evening with My Soho Times in London. A green jacket at the door, red trousers at the bar and a familiar hat that turns up again as the light goes down.",
+    "description": "An evening at The BoTree for My Soho Times.",
     "images": [
       "adobe-events-075",
       "adobe-events-062",
@@ -185,7 +210,7 @@
     "discipline": "Street portraits",
     "source": "people",
     "story": "Kai · Covent Garden",
-    "description": "A walk with Kai through Covent Garden, from the Underground entrance into the softer light of the covered market.",
+    "description": "Kai on the walk from the Underground to the covered market.",
     "images": [
       "adobe-portraits-030",
       "adobe-portraits-031",
@@ -203,7 +228,7 @@
     "place": "Vilnius",
     "source": "events",
     "story": "District 29 · Boat to Gallery 1986",
-    "description": "In Vilnius, District 29 started on a boat and ended at Gallery 1986. From the riverbank you could still see the sky. Inside the club I had to wait for the lights to find a face.",
+    "description": "The night started on a boat in Vilnius and ended at Gallery 1986. Inside the club I had to wait for the lights to find a face.",
     "images": [
       "vilnius-7118",
       "district29-069",
@@ -214,9 +239,7 @@
       "vilnius-8504",
       "08"
     ],
-    "cover": "vilnius-7118",
-    "breakAfter": 5,
-    "note": "At Gallery 1986, the ceiling drops into darkness. The crowd appears for a second at a time."
+    "cover": "vilnius-7118"
   },
   {
     "slug": "bocca-in-cielo",
@@ -224,7 +247,7 @@
     "discipline": "Food & hospitality",
     "source": "hospitality",
     "story": "Bocca in Cielo",
-    "description": "A telephone on the table and a pizza by the window. I like the photograph of the first slice coming away, with the cheese still stretching back to the plate.",
+    "description": "My favourite frame is the first slice coming away, the cheese still stretching back to the plate.",
     "images": [
       "adobe-food-018",
       "adobe-food-016",
@@ -235,27 +258,12 @@
     ]
   },
   {
-    "slug": "london-streets",
-    "title": "Light & geometry",
-    "discipline": "Street",
-    "place": "London",
-    "source": "streets",
-    "story": "Light & geometry",
-    "description": "London on foot. I followed patches of sunlight across pavements and façades, waiting for people and birds to cross the frame.",
-    "images": [
-      "32",
-      "33",
-      "69",
-      "35"
-    ]
-  },
-  {
     "slug": "ice-hockey",
     "title": "At the boards",
     "discipline": "Sport",
     "source": "sport",
     "story": "Ice hockey",
-    "description": "At the edge of the rink, the game comes within arm’s reach. From the ice to the bench and finally the changing room, the mood shifts with every frame.",
+    "description": "A game seen from ice level, then back to the changing room.",
     "images": [
       "77",
       "78",
@@ -285,8 +293,6 @@
       "57"
     ],
     "credit": "Highlights festival",
-    "note": "From behind the decks, the crowd fills the frame. A few steps into it, you can pick out a conversation, a camera held up, an arm around a friend.",
-    "breakAfter": 3,
     "cover": "work-0939"
   },
   {
@@ -296,7 +302,7 @@
     "place": "London",
     "source": "aerial",
     "story": "City after dark",
-    "description": "I followed the street lights across London, from the last blue of the evening to the bright windows of a courtyard after dark.",
+    "description": "Aerial photographs of London as the street lights come on.",
     "images": [
       "drone-024",
       "drone-056",
@@ -309,7 +315,7 @@
     "discipline": "Music & events",
     "source": "events",
     "story": "COODIE · Café session",
-    "description": "On one side of the counter, the last of the icing goes on the pastries. On the other, the DJ has already started.",
+    "description": "The DJ starts while the last of the icing goes on the pastries.",
     "images": [
       "fresh-0494",
       "fresh-0507",
@@ -325,7 +331,7 @@
     "discipline": "Still life",
     "source": "products",
     "story": "Object & packaging studies",
-    "description": "A close look at the way a strip of light bends around an object. A small change in angle brings the label into view.",
+    "description": "A strip of light along the edge of a bottle.",
     "images": [
       "72",
       "71",
@@ -339,7 +345,7 @@
     "place": "London",
     "source": "hospitality",
     "story": "London Grand Coffee",
-    "description": "Six photographs, from a pour at the counter to an affogato. At the window, the street becomes part of the photograph.",
+    "description": "Coffee and pastries by the window at London Grand Coffee.",
     "images": [
       "12",
       "14",
@@ -357,7 +363,7 @@
     "place": "Portugal",
     "source": "travel",
     "story": "Portugal",
-    "description": "Three views from Portugal. A figure stands at the edge of a rock arch, the lighthouse catches the evening sky, and a white chapel sits among the leaves.",
+    "description": "The Portuguese coast in the last light of the day.",
     "images": [
       "87",
       "88",

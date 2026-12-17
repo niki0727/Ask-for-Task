@@ -17,6 +17,10 @@ function displayFrame(link, clicked = false) {
   const section = link.closest('[data-gallery]');
   if (section !== group) {
     group = section;
+    if (section.matches('details')) {
+      const project = section.dataset.project;
+      viewer.querySelector('.viewer-bar a').href = project ? '/contact/?reference=' + encodeURIComponent(project) : '/contact/';
+    }
     frames = [...group.querySelectorAll('a[data-frame]')];
   }
   index = frames.indexOf(link);

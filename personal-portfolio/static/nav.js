@@ -26,3 +26,14 @@ document.addEventListener('click', event => {
 header.addEventListener('focusout', event => {
   if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
 });
+
+// Return a client to the category they were comparing without carrying tracking parameters.
+const workLink = document.querySelector('.story-intro .crumb');
+if (workLink && document.referrer) {
+  const previous = new URL(document.referrer);
+  const subject = previous.searchParams.get('subject');
+  if (previous.origin === location.origin && previous.pathname === '/work/' && subject) {
+    workLink.href = '/work/?subject=' + encodeURIComponent(subject);
+    workLink.textContent = '← Back to work';
+  }
+}

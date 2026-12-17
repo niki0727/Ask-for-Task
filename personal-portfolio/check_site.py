@@ -60,6 +60,11 @@ def check():
     assert set(cards) == {path for path in pages if path.startswith("/work/") and path != "/work/"}
     assert filters == {subject for subjects in cards.values() for subject in subjects}
     assert all(categories for categories in cards.values())
+    # Header, viewer, closing invitation and footer must all carry the chosen shoot.
+    for path in cards:
+        enquiry = "/contact/?reference=" + path.split("/")[2]
+        actions = [a["href"] for t, a in pages[path].tags if t == "a" and a.get("href", "").startswith("/contact/")]
+        assert len(actions) == 4 and set(actions) == {enquiry}, (path, actions)
     assert all(a["href"] in cards for _, a in pages["/"].tags if "data-subjects" in a)
     assert all(a.get("href", "").startswith("/") for path, doc in pages.items()
                for _, a in doc.tags if path.startswith("/archive/") and "data-frame" in a)

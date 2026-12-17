@@ -111,8 +111,8 @@ def build_archive(dist, page, replacements, edition, local_photo, projects):
                 # Even a higher-resolution export retains the old filename as the sharing fragment.
                 thumb = thumbnail(asset, "(max-width: 640px) 44vw, 29vw")
                 frames.append(f'<a href="{asset["full"]}" data-frame="{escape(Path(href).stem)}">{thumb}</a>')
-            notes = "".join(f"<p>{escape(note)}</p>" for note in story["notes"])
             project = stories.get((slug, story["title"]))
+            notes = "" if project else "".join(f"<p>{escape(note)}</p>" for note in story["notes"])
             if project:
                 notes += f'<a class="ar-feature" href="/work/{project}/">View the edited story ↗</a>'
             keys = [a["data-key"] for _, a in story["photos"]]
@@ -121,7 +121,8 @@ def build_archive(dist, page, replacements, edition, local_photo, projects):
                 raise ValueError(f"Unknown preview in {name}")
             preview = "".join(thumbnail(assets[key], "(max-width: 640px) 29vw, 14vw", True) for key in selected)
             label = "image" if len(frames) == 1 else "images"
-            sections.append(f'<details id="{sid}" data-gallery><summary><span class="ar-strip">{preview}</span>'
+            ref = f' data-project="{escape(project)}"' if project else ""
+            sections.append(f'<details id="{sid}" data-gallery{ref}><summary><span class="ar-strip">{preview}</span>'
                             f'<h2>{name}</h2><span class="ar-count">{len(frames)} {label}</span></summary>'
                             f'{notes}<div class="ar-frames">{"".join(frames)}</div></details>')
         path = f"/archive/{slug}/"
@@ -130,7 +131,7 @@ def build_archive(dist, page, replacements, edition, local_photo, projects):
         index.append(f'<a href="{path}">{thumbnail(cover, "(max-width: 640px) 92vw, 46vw")}'
                      f'<span>{escape(title)} ↗</span></a>')
         body = (f'{style}<div class="ar"><a href="/archive/">← Archive</a><h1>{escape(title)}</h1>'
-                f'<p>{escape(gallery.description)}</p><div class="ar-stories">{"".join(sections)}</div>'
+                f'<div class="ar-stories">{"".join(sections)}</div>'
                 f'{viewer()}</div>')
         page(path, f"{title} archive | Nikita Piazenko", gallery.description, body, image=cover["full"], kind="CollectionPage", image_urls=image_urls)
     page("/archive/", "Photographic archive", "Browse Nikita Piazenko’s photographic collections and complete stories.",
