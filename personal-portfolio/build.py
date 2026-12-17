@@ -256,7 +256,7 @@ def films():
 def opening():
     return ('<section class="opening" aria-label="Featured photography">'
             '<a class="opening-image" href="/work/see-greece/" aria-label="See Greece, view the story">'
-            + photo("greece-white-wall", "(max-width: 700px) max(100vw, 49svh), max(48vw, 61svh)", True)
+            + photo("greece-white-wall", "(max-width: 700px) max(100vw, 46svh), max(48vw, 61svh)", True)
             + f'<span>See Greece {arrow()}</span></a>'
             '<div class="identity"><h1>Nikita <i>Piazenko</i></h1>'
             '<p>Photography &amp; film <span>London &amp; on location</span></p></div>'
