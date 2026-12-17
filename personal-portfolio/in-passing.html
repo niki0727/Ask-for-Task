@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="canonical" href="https://nikitapiazenko.com/in-passing/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Fourteen photographs in seven pairs by Nikita Piazenko, from a Greek street in sunlight to a night on the river in Vilnius.">
+<meta property="og:url" content="https://nikitapiazenko.com/in-passing/">
+<meta property="og:title" content="In passing — Nikita Piazenko">
+<meta property="og:type" content="website"><meta property="og:image" content="%%cover%%">
+<meta name="twitter:card" content="summary_large_image">
+<title>In passing — Nikita Piazenko</title>
+<style>
+@font-face{font-family:News;src:url('/fonts/newsreader-normal-400.woff2')}
+@font-face{font-family:News;font-style:italic;src:url('/fonts/newsreader-italic-400.woff2')}
+@font-face{font-family:Sans;src:url('/fonts/dmsans-normal-400.woff2')}
+:root{--ink:#1c1c19;--paper:#f8f7f3;--soft:#565750;--line:#c8c8bf;--edge:clamp(20px,3.8vw,80px);--gap:clamp(10px,1.35vw,25px)}
+*{box-sizing:border-box}
+body,h1,p,figure,dialog{margin:0}body{font:15px/1.35 Sans,Arial,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+button,a{color:inherit;font:inherit;cursor:pointer;min-height:44px;background:none;border:0;text-decoration:none;padding:0;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center}a{display:inline-flex;align-items:center;gap:.45em}
+a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:.25em}button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+img{display:block;max-width:100%}svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.35}
+a svg{width:13px;height:13px;stroke-width:1.9}
+.shell{padding:0 var(--edge);max-width:2100px;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:560px;height:100vh;height:100svh}
+nav,footer,.topline,.base{display:flex;align-items:center;justify-content:space-between;gap:15px}
+nav{display:grid;grid-template-columns:1fr auto 1fr;height:clamp(76px,10svh,116px);border-bottom:1px solid var(--line)}
+.word{font:clamp(24px,2.4vw,36px)/1 News,serif;letter-spacing:-.043em;padding-top:.17em;white-space:nowrap;gap:.2em}
+.word:hover{text-decoration:none}
+nav h1,.mobile-name{font:italic 38px/.98 News,serif;font-weight:400;letter-spacing:-.04em;padding-top:.12em}
+nav .links{display:flex;gap:clamp(20px,2.5vw,40px);justify-self:end}
+.mobile-name,.compact{display:none}
+main{align-self:stretch;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding-block:3.5svh 1.4svh;touch-action:pan-y pinch-zoom}
+.pair{display:flex;align-items:center;justify-content:center;gap:var(--gap);min-height:0;min-width:0}
+figure{min-width:0;max-width:calc((100% - var(--gap))/2);position:relative}
+.frame{display:block;width:100%;cursor:zoom-in}
+.frame img{width:auto;height:auto;max-height:calc(100svh - 265px);object-fit:contain;user-select:none;-webkit-user-drag:none}
+figcaption{min-height:44px;font-size:14px}
+figcaption a{color:var(--soft)}
+figcaption a:hover{color:var(--ink)}
+footer{height:clamp(92px,12svh,138px);display:grid;grid-template-columns:1fr auto 1fr;border-top:1px solid var(--line)}
+.count{font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.count span{color:var(--soft)}.count i{height:1px;width:28px;background:#a4a59e}
+#strip{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1vw,18px)}
+#strip button{display:flex;gap:2px;padding:5px 0;position:relative}
+#strip button::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--ink);opacity:0}
+#strip button[aria-current]::after,#strip button:hover::after{opacity:1}
+#strip img{width:clamp(18px,1.85vw,33px);height:clamp(33px,3.2vw,52px);object-fit:cover}
+.arrows{display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.arrows button{height:46px;width:46px}.arrows button:last-child{margin-right:-9px}
+.arrows button:hover{background:#24231a0b}.arrows button:disabled{opacity:.24;cursor:default}
+dialog{background:#141412;color:white;width:100%;height:100%;height:100dvh;max-height:none;max-width:none;padding:0 var(--edge);border:none;overflow:auto}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+dialog::backdrop{background:#141412}body:has(dialog[open]){overflow:hidden}
+dialog .topline{padding-top:max(12px,env(safe-area-inset-top));min-height:64px}
+dialog .base{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#large{width:100%;height:100%;object-fit:contain;touch-action:pan-y pinch-zoom}
+dialog .arrows button:hover{background:#ffffff1a}#fullTitle{max-width:63%}
+.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:761px) and (max-height:640px){.frame img{max-height:max(290px,calc(100svh - 253px))}}
+@media(max-width:760px) and (orientation:portrait){
+ :root{--edge:clamp(14px,4.6vw,27px);--gap:9px}
+ body{font-size:14px}.shell{grid-template-rows:auto auto 1fr auto;min-height:0;height:auto;min-height:100svh}
+ nav{display:flex;height:66px}.word{font-size:clamp(23px,6.45vw,32px)}
+ nav .links .all,footer>.count{display:none}
+ nav h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .mobile-name{display:flex;align-items:baseline;justify-content:space-between;font-size:clamp(42px,11vw,62px);padding-top:clamp(24px,4svh,44px)}
+ .mobile-name .count{font:14px Sans,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;padding:0}
+ main{padding-block:20px;align-self:center;grid-template-rows:auto}
+ .pair.tall{margin-inline:calc(-1 * var(--edge) + 10px);align-items:flex-start}
+ .pair.tall figure:nth-child(2){margin-top:clamp(48px,8svh,95px)}
+ .frame img{width:100%;max-height:none}figcaption{font-size:14px}
+ .pair.wide{display:grid;gap:10px;justify-content:center}
+ .wide figure{max-width:100%;width:min(90vw,39svh);justify-self:center}
+ .wide figcaption,.wide figcaption a{min-height:37px}
+ footer{height:auto;grid-template-columns:1fr auto;gap:4px;padding-top:10px;padding-bottom:max(env(safe-area-inset-bottom),8px)}
+ #strip{grid-column:1/-1;width:100%;gap:0;justify-content:space-between}
+ #strip button{width:14.28%;min-height:53px;padding:6px 0;gap:1px}
+ #strip img{width:44%;height:clamp(32px,10vw,52px)}
+ #strip button::after{left:5%;right:5%}
+ .compact{display:inline-flex}
+ .arrows button{width:52px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .shell{min-height:310px}nav{height:52px}nav h1,.word{font-size:24px}nav .links .all{display:none}
+ main{padding:10px 0 0}.frame img{max-height:calc(100svh - 168px)}footer{height:58px}
+ #strip img{height:27px;width:14px}#strip{gap:7px}figcaption,figcaption a{min-height:37px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .wide figure{width:min(90vw,calc((100svh - 403px)*.714))}
+ .pair.tall figure{max-width:min(calc((100% - var(--gap))/2),calc((100svh - 390px)*.64))}
+}
+@media(max-width:760px) and (orientation:portrait) and (max-height:740px){
+ nav{height:56px}.mobile-name{font-size:36px;padding-top:14px}
+ main{padding-block:12px}
+ footer{padding-top:2px}
+ .wide figure{width:min(90vw,max(175px,calc((100svh - 349px)*.714)))}
+ .pair.tall figure{max-width:min(calc((100% - var(--gap))/2),max(136px,calc((100svh - 335px)*.64)))}
+ .pair.tall figure:nth-child(2){margin-top:34px}
+}
+@media(max-width:760px) and (orientation:portrait) and (max-height:620px){
+ #strip{display:none}.wide figure{width:min(90vw,max(180px,calc((100svh - 294px)*.714)))}
+}
+@media(orientation:landscape) and (max-height:400px){
+ figcaption a{max-width:100%;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:37px}
+ figure{min-width:0;max-width:calc((100% - var(--gap))/2)}
+ .frame img{margin:auto}
+}
+@media(prefers-reduced-motion:no-preference){.appear{animation:appear .32s ease-out}@keyframes appear{from{opacity:.22}to{opacity:1}}}
+</style></head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12"/></symbol><symbol id="back" viewBox="0 0 26 26"><path d="M24 13H2m9-9-9 9 9 9"/></symbol><symbol id="next" viewBox="0 0 26 26"><path d="M2 13h22m-9-9 9 9-9 9"/></symbol></svg>
+<div class="shell">
+<nav aria-label="Portfolio"><a class="word" href="https://nikitapiazenko.com/">Nikita <i>Piazenko</i></a><h1>In passing</h1>
+<div class="links"><a class="all" href="https://nikitapiazenko.com/work/">All work</a>
+<a href="https://nikitapiazenko.com/contact/">Enquire <svg aria-hidden="true"><use href="#out"/></svg></a></div></nav>
+<div class="mobile-name" aria-hidden="true">In passing <span class="count"></span></div>
+<main aria-label="Paired photographs"><div class="pair" id="pair"></div><noscript><style>.shell,main{display:block;height:auto}footer{display:none}main a{display:grid;max-width:550px;margin:20px auto}</style>%%fallback%%</noscript></main>
+<footer><span class="count" aria-hidden="true"></span><div id="strip" role="group" aria-label="Choose a pair"></div>
+<a class="compact" href="https://nikitapiazenko.com/work/">All work <svg aria-hidden="true"><use href="#out"/></svg></a>
+<div class="arrows"><button type="button" aria-label="Previous pair" id="prev"><svg aria-hidden="true"><use href="#back"/></svg></button><button type="button" aria-label="Next pair" id="forward"><svg aria-hidden="true"><use href="#next"/></svg></button></div></footer>
+<span role="status" class="sr" id="readout"></span>
+</div>
+<dialog id="viewer" aria-label="Photograph"><div class="topline"><button type="button" id="close">Close ×</button><a id="booking">Enquire <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+<img id="large" alt=""><div class="base"><a id="fullTitle"></a>
+<div class="arrows"><button type="button" id="left" aria-label="Previous photograph"><svg aria-hidden="true"><use href="#back"/></svg></button><button type="button" id="right" aria-label="Next photograph"><svg aria-hidden="true"><use href="#next"/></svg></button></div>
+</div></dialog>
+<script>
+const frames=%%images%%;
+const $=sel=>document.querySelector(sel);
+const pair=$('#pair'), strip=$('#strip'),viewer=$('#viewer'), photo=$('#large');
+const arrow='<svg aria-hidden="true"><use href="#out"/></svg>';
+const ordinal=i=>String(i).padStart(2,'0');
+const length=frames.length/2;
+let current=0, selected=0;
+function project(f){return 'https://nikitapiazenko.com/work/'+f.slug+'/#photo='+f.key}
+function img(f,alt){const im=new Image();if(alt){im.sizes=f.portrait?'(max-width:760px) 48vw, 45vh':'(max-width:760px) 85vw, 46vw';im.srcset=f.sizes}
+ else im.fetchPriority='low';
+ im.src=f.src;im.alt=alt;im.draggable=false;return im}
+for(let n=0;n<length;n++){
+ const tile=document.createElement('button');const a=frames[n*2],b=frames[n*2+1];
+ tile.setAttribute('aria-label','Pair '+(n+1)+'. '+a.label+' and '+b.label);
+ tile.append(img(a,''),img(b,''));tile.onclick=()=>show(n);strip.append(tile);
+}
+function show(n){
+ if(n<0||n>=length)return;
+ current=n;
+ pair.className='pair '+(frames[n*2].portrait?'tall':'wide');
+ const spread=frames.slice(n*2,n*2+2);
+ pair.replaceChildren(...spread.map((f,i)=>{
+ const fig=document.createElement('figure');const control=document.createElement('button');
+ control.className='frame';control.setAttribute('aria-label','Enlarge photograph. '+f.alt);
+ control.append(img(f,f.alt));control.onclick=()=>enlarge(n*2+i);
+ const caption=document.createElement('figcaption');const link=document.createElement('a');
+ link.href=project(f);link.textContent=f.label;link.insertAdjacentHTML('beforeend',arrow);
+ caption.append(link);fig.append(control,caption);fig.className='appear';return fig;
+ }));
+ [...strip.children].forEach((el,i)=>{if(i===current)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current')});
+ document.querySelectorAll('.count').forEach(el=>el.innerHTML=ordinal(n+1)+'<i></i><span>'+ordinal(length)+'</span>');
+ $('#readout').textContent='Pair '+(n+1)+' of '+length+'. '+spread.map(f=>f.label).join(' and ');
+ $('#prev').disabled=n===0;$('#forward').disabled=n===length-1;
+}
+function enlarge(i){
+ if(i<0||i>=frames.length)return;
+ selected=i;const f=frames[i];photo.src=f.full;photo.alt=f.alt;
+ $('#fullTitle').href=project(f);$('#fullTitle').textContent=f.label;$('#fullTitle').insertAdjacentHTML('beforeend',arrow);
+ $('#booking').href='https://nikitapiazenko.com/contact/?reference='+f.slug;
+ $('#left').disabled=i===0;$('#right').disabled=i===frames.length-1;
+ if(!viewer.open)viewer.showModal();
+}
+$('#close').onclick=()=>viewer.close();
+viewer.addEventListener('close',()=>{if(current!==Math.floor(selected/2))show(Math.floor(selected/2));pair.querySelectorAll('button')[selected%2].focus({preventScroll:true})});
+function step(delta){if(viewer.open)enlarge(selected+delta);else show(current+delta)}
+$('#prev').onclick=$('#left').onclick=()=>step(-1);
+$('#forward').onclick=$('#right').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+});
+for(const zone of [$('main'),photo]){
+ let start=null;
+ zone.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+ zone.addEventListener('touchend',e=>{
+  if(!start||window.visualViewport?.scale>1)return;
+  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;start=null;
+  if(Math.abs(dx)>Math.max(46,Math.abs(dy)*1.5)){if(e.cancelable)e.preventDefault();step(dx<0?1:-1)}
+ },{passive:false});
+}
+show(0);
+</script></body></html>

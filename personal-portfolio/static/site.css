@@ -336,3 +336,7 @@ body:has(.viewer[open]) { overflow: hidden; }
 .book-face .wrap { width: 200%; max-width: none; }
 .book-face.reverse { transform: rotateY(180deg); }
 .book-face::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #302a2224, transparent 10%, transparent 92%, #302a2210); }
+
+.work-links { display: flex; align-items: center; gap: clamp(14px, 2vw, 36px); }
+.work-links a { min-height: 44px; align-items: center; }
+@media (max-width: 380px) { .work-links .arrow { display: none; } }

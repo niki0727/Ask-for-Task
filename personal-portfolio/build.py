@@ -232,13 +232,49 @@ def work_index():
     cards = "".join(project_link(p, GRID_SIZE, i == 0) for i, p in enumerate(PROJECTS))
     page("/work/", "Selected photography — Nikita Piazenko",
          "Photography by Nikita Piazenko, from FashionTV and an Elysium Lifestyle cover to restaurant interiors, sport and the Greek coast.",
-         f'<div class="page-head work-head" id="selected-work"><h1>Work</h1><a class="quiet-link" href="/archive/">Full archive {arrow()}</a></div>'
+         f'<div class="page-head work-head" id="selected-work"><h1>Work</h1><div class="work-links"><a class="quiet-link" href="/in-passing/">In passing {arrow()}</a><a class="quiet-link" href="/archive/">Full archive {arrow()}</a></div></div>'
          f'<nav class="subjects" aria-label="Filter work by subject" hidden>{filters}</nav>'
          '<span class="visually-hidden" role="status" id="result-count"></span>'
          f'<div class="projects-grid">{cards}</div><script src="/subjects.js" defer></script>'
          f'<div class="end-project">{link_row("/archive/", "Archive", "Browse all collections")}{link_row("/film/", "Films", "Watch three films")}</div>',
          image=PHOTOS[cover_key(PROJECTS[0])]["full"], kind="CollectionPage",
          image_urls=[PHOTOS[cover_key(p)]["full"] for p in PROJECTS])
+
+
+def in_passing():
+    # Keep both the original project and the frame ID stable for links and enquiries.
+    pairs = [
+        (("see-greece", "greece-white-wall"), ("soho-in-motion", "21")),
+        (("soho-in-motion", "fresh-1159"), ("london-streets", "32")),
+        (("see-greece", "greece-ferry"), ("ce-la-vi", "63")),
+        (("liv-kirby", "liv-kirby-window"), ("london-after-dusk", "remainder-0724")),
+        (("the-botree", "adobe-events-085"), ("fashiontv", "work-0850")),
+        (("district-29", "06"), ("district-29", "vilnius-7685")),
+        (("district-29", "vilnius-8169"), ("london-streets", "69")),
+    ]
+    labels = {"06": "District 29 · At the rail", "vilnius-7685": "District 29 · On the river",
+              "vilnius-8169": "Gallery 1986", "liv-kirby-window": "Liv Kirby · Elysium Lifestyle",
+              "adobe-events-085": "The BoTree · My Soho Times"}
+    frames, fallback = [], []
+    for pair in pairs:
+        for slug, key in pair:
+            project = BY_SLUG[slug]
+            if key not in project["images"]:
+                raise ValueError(f"{key} missing from {slug}")
+            item = PHOTOS[key]
+            label = labels.get(key, project["title"])
+            frames.append(dict(slug=slug, key=key, label=label, alt=item["alt"], src=item["src"],
+                               sizes=item["sizes"], full=item["full"], portrait=int(item["height"]) > int(item["width"])))
+            fallback.append(f'<a href="/work/{slug}/#photo={key}" data-frame="{key}">'
+                            + photo(key, "45vw") + f'<span>{escape(label)}</span></a>')
+    path = "/in-passing/"
+    PAGES[path] = [f["full"] for f in frames]
+    html = (ROOT / "in-passing.html").read_text()
+    html = html.replace("%%images%%", json.dumps(frames, ensure_ascii=False).replace("<", "\u003c"))
+    html = html.replace("%%fallback%%", "".join(fallback)).replace("%%cover%%", SITE + frames[0]["full"])
+    folder = DIST / "in-passing"
+    folder.mkdir()
+    (folder / "index.html").write_text(html)
 
 
 def films():
@@ -280,7 +316,7 @@ def home():
     page("/", "Nikita Piazenko — Photographer & Filmmaker in London",
          "Explore Nikita Piazenko’s photography and film. Editorial portraits, music, live events, hospitality and personal work in London and on location.",
          opening() + '<div class="frame">'
-         + '<section id="selected-work"><div class="section-title"><h2>Selected stories</h2><a class="quiet-link" href="/work/">All work '+arrow()+'</a></div>'
+         + '<section id="selected-work"><div class="section-title"><h2>Selected stories</h2><a class="quiet-link" href="/in-passing/">In passing '+arrow()+'</a></div>'
          + f'<div class="projects-grid">{cards}</div>'
          + f'<div class="browse-more"><a href="/work/">Browse {len(PROJECTS)} stories {arrow()}</a>'
          + f'<a href="/archive/">Full archive {arrow()}</a></div></section>' + feature
@@ -454,6 +490,7 @@ def render():
     load_photographs()
     home()
     work_index()
+    in_passing()
     projects()
     about()
     films()
