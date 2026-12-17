@@ -351,10 +351,10 @@ def projects():
         if book:
             credit += '<a class="book-link" href="#book">Look inside the book ↓</a>'
         following = PROJECTS[(index + 1) % len(PROJECTS)]
-        body = (f'<article class="story" data-gallery><header class="story-intro">'
+        body = (f'<article class="story" data-gallery><header class="story-intro"><div class="story-layout">'
                 f'<div><a class="crumb" href="/work/">← All work</a><h1>{title}</h1>'
                 f'<div class="credit">{escape(category)}{credit}</div></div>'
-                f'{story_frame(images[0], True)}<p class="story-copy">{description}</p></header>')
+                f'{story_frame(images[0], True)}</div><p class="story-copy">{description}</p></header>')
         for i in range(1, len(images), 2):
             pair = images[i:i+2]
             body += '<div class="story-pair">' + "".join(story_frame(key) for key in pair) + '</div>'
